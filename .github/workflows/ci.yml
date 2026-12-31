@@ -45,10 +45,10 @@ jobs:
             echo "zip=true"
           else
             echo "review-diff=$(changed plugins/review-diff)"
-            echo "pr-review=$(changed plugins/pr-review)"
+            echo "pr-review=$(changed plugins/pr-review docs/palette.css)"
             # Its lint also reads the git hooks and the workflows.
-            echo "factory=$(changed $factory .githooks .github/workflows)"
-            echo "factory-app=$(changed $factory "${docs[@]}")"
+            echo "factory=$(changed $factory .githooks .github/workflows docs/palette.css)"
+            echo "factory-app=$(changed $factory docs/palette.css "${docs[@]}")"
             program=$(changed $factory "${docs[@]}" "${page[@]}")
             echo "factory-program=$program"
             echo "zip=$program"

@@ -83,7 +83,7 @@ function Beacon({
     >
       <button
         onClick={onGo}
-        className="node-you relative flex max-w-44 cursor-pointer items-center gap-2 rounded-full border border-you bg-you px-3 py-1.5 text-xs font-medium text-black shadow-xl outline-none focus-visible:ring-3 focus-visible:ring-you/50"
+        className="node-you relative flex max-w-44 cursor-pointer items-center gap-2 rounded-full border border-you bg-you px-3 py-1.5 text-xs font-medium text-on-you shadow-xl outline-none focus-visible:ring-3 focus-visible:ring-you/50"
       >
         <Hand className="size-3.5 shrink-0" />
         <span className="truncate">{asked}</span>

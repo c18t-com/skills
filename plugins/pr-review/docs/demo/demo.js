@@ -41,11 +41,11 @@
     },
   }
 
-  // Opened full screen, the demo needs a way back to the landing page it comes from; framed in it, it does not
+  // Opened full screen, the demo needs a way back to the site it comes from; framed, it does not
   const landing = french ? '../fr/' : '../'
   if (window.top === window)
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelector('#top').insertAdjacentHTML('afterbegin', `<a href="${landing}" style="font-weight: 600">← ${say('Back to pr-review', 'Retour à pr-review')}</a>`)
+      document.querySelector('#top').insertAdjacentHTML('afterbegin', `<a href="${landing}" style="font-weight: 600">← ${say('Back to the plugins', 'Retour aux plugins')}</a>`)
     })
 
   const pages = []

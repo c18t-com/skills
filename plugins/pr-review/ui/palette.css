@@ -1,0 +1,28 @@
+/* The colours of C18T, shared by this site and by the interfaces of the plugins.
+   Each one picks its own from here, for its light and dark themes.
+   After a change, run `node demo.mjs` in plugins/pr-review, which carries a copy. */
+:root {
+  --c18t-black: oklch(0 0 0);
+  --c18t-white: oklch(1 0 0);
+  --c18t-grey-50: oklch(0.985 0 0);
+  --c18t-grey-100: oklch(0.97 0 0);
+  --c18t-grey-200: oklch(0.9 0 0);
+  --c18t-grey-300: oklch(0.73 0 0);
+  --c18t-grey-400: oklch(0.64 0 0);
+  --c18t-grey-500: oklch(0.52 0 0);
+  --c18t-grey-600: oklch(0.46 0 0);
+  --c18t-grey-800: oklch(0.28 0 0);
+  --c18t-grey-900: oklch(0.2 0 0);
+  --c18t-grey-950: oklch(0.145 0 0);
+  --c18t-blue-50: oklch(0.97 0.014 254.604);
+  --c18t-blue-300: oklch(0.809 0.105 251.813);
+  --c18t-blue-400: oklch(0.707 0.165 254.624);
+  --c18t-blue-600: oklch(0.546 0.245 262.881);
+  /* Done or added, failed or removed, waiting for the person */
+  --c18t-green-400: oklch(0.79 0.14 152);
+  --c18t-green-600: oklch(0.48 0.13 152);
+  --c18t-red-400: oklch(0.74 0.16 24);
+  --c18t-red-600: oklch(0.52 0.2 26);
+  --c18t-amber-400: oklch(0.82 0.14 80);
+  --c18t-amber-600: oklch(0.5 0.115 68);
+}
