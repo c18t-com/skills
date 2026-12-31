@@ -34,8 +34,8 @@ jobs:
           changed() { git diff --quiet HEAD^1 HEAD -- .github/workflows "$@" && echo false || echo true; }
           {
             echo "review-diff=$(changed plugins/review-diff)"
-            echo "pr-review=$(changed plugins/pr-review)"
-            echo "ai-node-factory=$(changed plugins/ai-node-factory .githooks)"
+            echo "pr-review=$(changed plugins/pr-review docs/palette.css)"
+            echo "ai-node-factory=$(changed plugins/ai-node-factory .githooks docs/palette.css)"
           } | tee -a "$GITHUB_OUTPUT"
 
   review-diff:

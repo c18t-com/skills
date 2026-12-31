@@ -325,6 +325,11 @@ test('md renders what agents write, and nothing a stranger could inject', () => 
   assert.ok(md('>'.repeat(50000)).length) // no stack overflow
 })
 
+test('the page has the colours of the site', () => {
+  const palette = (file) => fs.readFileSync(new URL(file, import.meta.url), 'utf8')
+  assert.equal(palette('ui/palette.css'), palette('../../docs/palette.css'), 'ui/palette.css is behind docs/palette.css: run node demo.mjs')
+})
+
 test('the demo on the landing page serves the current page', () => {
   for (const [name, content] of demoFiles()) assert.equal(fs.readFileSync(new URL(`docs/demo/${name}`, import.meta.url), 'utf8'), content, `docs/demo/${name} is behind ui/: run node demo.mjs`)
 })

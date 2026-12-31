@@ -397,7 +397,7 @@ export function Sidebar() {
               {waiting > 0 && (
                 <span
                   key={waiting}
-                  className="live-count absolute top-0.5 right-0.5 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-you px-0.5 text-[10px] font-semibold text-black tabular-nums ring-2 ring-sidebar"
+                  className="live-count absolute top-0.5 right-0.5 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-you px-0.5 text-[10px] font-semibold text-on-you tabular-nums ring-2 ring-sidebar"
                 >
                   {waiting}
                 </span>

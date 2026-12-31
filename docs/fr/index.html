@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Les plugins C18T pour Claude Code</title>
+    <meta name="description" content="Trois plugins Claude Code : dessinez le chemin que Claude suit, faites relire et prouver son travail, et comprenez vos pull requests." />
+    <meta property="og:title" content="Les plugins C18T pour Claude Code" />
+    <meta property="og:description" content="Trois plugins Claude Code : dessinez le chemin que Claude suit, faites relire et prouver son travail, et comprenez vos pull requests." />
+    <meta property="og:image" content="https://c18t-com.github.io/skills/tour.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="../favicon.svg" />
+    <link rel="preload" href="../bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="alternate" hreflang="en" href="https://c18t-com.github.io/skills/" />
+    <link rel="alternate" hreflang="fr" href="https://c18t-com.github.io/skills/fr/" />
+    <script src="../copy.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="https://c18t.com"><img src="../logo.svg" width="257" height="88" alt="C18T" /></a>
+      <nav>
+        <a href="../" hreflang="en" lang="en">English</a>
+        <a href="https://github.com/c18t-com/skills">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Branchez ce qui manque à Claude Code</h1>
+      <p class="lede">Un chemin qu’il doit suivre, une revue qui prouve ce qu’elle dit, et des pull requests que vous comprenez vraiment. Choisissez un plugin.</p>
+
+      <fieldset class="deck">
+        <legend>Plugin</legend>
+        <input type="radio" name="plugin" id="factory" checked />
+        <input type="radio" name="plugin" id="diff" />
+        <input type="radio" name="plugin" id="pr" />
+
+        <div class="cartridges">
+          <label for="factory" class="cartridge factory">
+            <span class="sticker">
+              <span class="name">ai-node-factory</span>
+              <svg viewBox="0 0 200 70" fill="none" stroke="#000" stroke-width="7" aria-hidden="true"><path d="M22 35H75M95 35C120 35 115 14 145 14M95 35C120 35 115 56 145 56" /><circle cx="16" cy="35" r="11" fill="#000" /><rect x="72" y="22" width="26" height="26" rx="6" fill="#fff" /><circle cx="156" cy="14" r="10" fill="#fff" /><circle cx="156" cy="56" r="10" fill="#000" /></svg>
+            </span>
+            <span class="grip"></span>
+          </label>
+          <label for="diff" class="cartridge diff">
+            <span class="sticker">
+              <span class="name">review-diff</span>
+              <svg viewBox="0 0 200 70" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="M14 12H110M14 34H72M14 56H94M165 46L184 62" /><circle cx="150" cy="30" r="21" /></svg>
+            </span>
+            <span class="grip"></span>
+          </label>
+          <label for="pr" class="cartridge pr">
+            <span class="sticker">
+              <span class="name">pr-review</span>
+              <svg viewBox="0 0 200 70" fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="10" y="8" width="72" height="54" rx="9" /><path d="M94 35H106" /><rect x="118" y="8" width="72" height="54" rx="9" fill="#000" /><path d="M137 35l12 12 22-24" stroke="#fff" /></svg>
+            </span>
+            <span class="grip"></span>
+          </label>
+        </div>
+
+        <div class="console">
+          <section class="screen factory">
+            <div>
+              <h2>Claude suit votre dessin</h2>
+              <p>Dessinez un workflow à la main, ou décrivez-le. Votre session reçoit une étape à la fois, et ce qu’une étape ne permet pas est refusé.</p>
+              <p class="links"><a href="https://github.com/c18t-com/skills/tree/main/plugins/ai-node-factory">Lire le guide</a></p>
+            </div>
+            <img src="../workflow.png" width="2800" height="1774" alt="Une exécution dans ai-node-factory : Claude a écrit la spécification et attend un accord avant de coder" />
+          </section>
+          <section class="screen diff">
+            <div>
+              <h2>Une revue, preuves à l’appui</h2>
+              <p>Quatre relecteurs couvrent douze sujets. Chaque problème sérieux passe ensuite à un vérificateur, qui écrit un test pour le prouver.</p>
+              <p class="links"><a href="https://github.com/c18t-com/skills/tree/main/plugins/review-diff">Lire le guide</a></p>
+            </div>
+            <img src="report.png" width="2400" height="1520" alt="Un rapport de review-diff : le changement n’est pas prêt, avec trois problèmes bloquants prouvés par des tests" />
+          </section>
+          <section class="screen pr">
+            <div>
+              <h2>La pull request racontée en scènes</h2>
+              <p>Ce qui se passait avant, ce qui se passe maintenant, avec des mots simples. Rien ne part sur GitHub avant votre clic.</p>
+              <p class="links"><a class="button" href="../demo/?lang=fr">Essayer la démo</a> <a href="https://github.com/c18t-com/skills/tree/main/plugins/pr-review">Lire le guide</a></p>
+            </div>
+            <img src="../tour.png" width="2400" height="1520" alt="Une scène de pr-review : une cliente au solde trop bas était bloquée avant, et paie maintenant le montant manquant" />
+          </section>
+
+          <div class="command factory">
+            <pre>claude plugin install ai-node-factory --marketplace c18t-com/skills</pre>
+            <button type="button" class="button" data-copied="Copié">Copier</button>
+          </div>
+          <div class="command diff">
+            <pre>claude plugin install review-diff --marketplace c18t-com/skills</pre>
+            <button type="button" class="button" data-copied="Copié">Copier</button>
+          </div>
+          <div class="command pr">
+            <pre>claude plugin install pr-review --marketplace c18t-com/skills</pre>
+            <button type="button" class="button" data-copied="Copié">Copier</button>
+          </div>
+        </div>
+      </fieldset>
+    </main>
+
+    <footer>Créé par <a href="https://c18t.com">C18T</a>, code source sur <a href="https://github.com/c18t-com/skills">GitHub</a>.</footer>
+  </body>
+</html>
