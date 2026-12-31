@@ -1,0 +1,15 @@
+# Changelog
+
+## [0.9.0](https://github.com/c18t-com/skills/compare/v0.8.0...v0.9.0) (2026-12-31)
+
+
+### Features
+
+* one page for the three plugins, and one palette for their interfaces ([#9](https://github.com/c18t-com/skills/issues/9)) ([4da7e56](https://github.com/c18t-com/skills/commit/4da7e56f2c874628da1c45bbab26f367a821e1a2))
+
+
+### Bug Fixes
+
+* go back to TypeScript 6, which the lint needs ([#2](https://github.com/c18t-com/skills/issues/2)) ([8f79a68](https://github.com/c18t-com/skills/commit/8f79a68ab550e26bd80c89947ba6ef4894563120))
+* keep the files of a repository that has a directory named -delete ([#6](https://github.com/c18t-com/skills/issues/6)) ([477c028](https://github.com/c18t-com/skills/commit/477c02810ea2ab316552a407e7cada654a2b3496))
+* mark the changed rules of a directory whose name starts with a dash ([#7](https://github.com/c18t-com/skills/issues/7)) ([21a59e5](https://github.com/c18t-com/skills/commit/21a59e562a9a69eaef8ef2d5af76d8af7cb752f3))
