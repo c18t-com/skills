@@ -37,7 +37,7 @@
 
 **2. See what holds** — what is proven, and what was only read.
 
-![What is proven: actions replayed on the code before and after, and the ones only read](docs/checks.png)
+![The problems found: claims replayed, only read or contradicted, each one to keep or dismiss](docs/checks.png)
 
 **3. Read, ask, decide** — a file opens over the tour; questions and verified findings sit on their lines.
 
@@ -45,7 +45,7 @@
 
 **4. Sort and publish** — one comment at a time, then a verdict, sent when you click.
 
-![Review draft: a comment sorted with its code, the posted text and its translation](docs/draft.png)
+![Review draft: the suggested verdict, the message and the comments to post](docs/draft.png)
 
 The page follows the browser language (English and French, English as fallback); the agent writes in the language you use with it.
 
@@ -151,4 +151,4 @@ node --test test.mjs
 
 `ui/hljs.min.js` is [highlight.js](https://highlightjs.org/) 11.11.1, under the BSD-3-Clause license.
 
-The landing page is `docs/index.html` in English and `docs/fr/index.html` in French, sharing `docs/landing.css`, served by GitHub Pages. It embeds `docs/demo/`: a copy of `ui/` on a made-up PR (`data.json`, and `data.fr.json` for French), with the server and the agent played in the browser by `demo.js`. Run `node demo.mjs` after a change in `ui/` to refresh the copy; the tests fail when it is behind. `docs/fonts/` holds [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), under the SIL Open Font License 1.1.
+The [site of the plugins](../../docs) serves `docs/demo/`: a copy of `ui/` on a made-up PR (`data.json`, and `data.fr.json` for French), with the server and the agent played in the browser by `demo.js`. Run `node demo.mjs` after a change in `ui/` to refresh the copy; the tests fail when it is behind. It also copies the colours, `docs/palette.css` at the root of the repository, to `ui/palette.css`.

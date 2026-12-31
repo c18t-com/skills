@@ -179,7 +179,7 @@ function Header({ step, state, asked, problems = [] }: StepNode["data"]) {
         className={cn(
           "grid size-8 shrink-0 place-items-center rounded-lg transition-colors duration-200",
           small && "size-7",
-          waits ? "bg-you text-black" : tint
+          waits ? "bg-you text-on-you" : tint
         )}
       >
         {waits ? <Hand className="size-4" /> : <Icon className="size-4" />}

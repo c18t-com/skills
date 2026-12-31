@@ -1148,7 +1148,7 @@ function serve(dir, { open = true } = {}) {
       watch()
       return res.on('close', () => pages.delete(res))
     }
-    const assets = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/diff.js': ['diff.js', 'text/javascript'], '/draft.js': ['draft.js', 'text/javascript'], '/i18n.js': ['i18n.js', 'text/javascript'], '/md.js': ['md.js', 'text/javascript'], '/tour.js': ['tour.js', 'text/javascript'], '/app.css': ['app.css', 'text/css'], '/hljs.min.js': ['hljs.min.js', 'text/javascript'] }
+    const assets = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/diff.js': ['diff.js', 'text/javascript'], '/draft.js': ['draft.js', 'text/javascript'], '/i18n.js': ['i18n.js', 'text/javascript'], '/md.js': ['md.js', 'text/javascript'], '/tour.js': ['tour.js', 'text/javascript'], '/app.css': ['app.css', 'text/css'], '/palette.css': ['palette.css', 'text/css'], '/hljs.min.js': ['hljs.min.js', 'text/javascript'] }
     if (req.method === 'GET' && assets[url.pathname]) return send(200, fs.readFileSync(path.join(UI_DIR, assets[url.pathname][0]), 'utf8'), assets[url.pathname][1])
 
     const route = routes[`${req.method} ${url.pathname}`]

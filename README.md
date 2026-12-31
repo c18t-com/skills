@@ -1,6 +1,6 @@
 # c18t-com plugins
 
-The [Claude Code](https://code.claude.com/docs) plugins of c18t-com, in one marketplace:
+The [Claude Code](https://code.claude.com/docs) plugins of c18t-com, in one marketplace, presented on [their site](https://c18t-com.github.io/skills/):
 
 | Plugin | What it does |
 | --- | --- |
@@ -18,3 +18,5 @@ claude plugin install ai-node-factory@c18t-com
 The three plugins share one version. Release Please keeps a pull request open with the next one, worked out from the titles of the merged pull requests; merging it publishes the release. The `CHANGELOG.md` of a plugin stops at 0.8.0, before they were brought together.
 
 To work on a plugin, start Claude Code in its folder.
+
+The site is in `docs/`, in English and French, and is published when it changes on `main`. Its colours, in `docs/palette.css`, are also those of the interfaces of pr-review and ai-node-factory. `docs/bricolage-grotesque-latin.woff2` is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), under the SIL Open Font License 1.1.
