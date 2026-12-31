@@ -11,6 +11,7 @@
       "extra-files": [
         { "type": "json", "path": "plugins/review-diff/.claude-plugin/plugin.json", "jsonpath": "$.version" },
         { "type": "json", "path": "plugins/pr-review/.claude-plugin/plugin.json", "jsonpath": "$.version" },
+        { "type": "json", "path": "plugins/split-feature/.claude-plugin/plugin.json", "jsonpath": "$.version" },
         { "type": "json", "path": "plugins/ai-node-factory/plugin/.claude-plugin/plugin.json", "jsonpath": "$.version" },
         { "type": "json", "path": "plugins/ai-node-factory/package.json", "jsonpath": "$.version" },
         { "type": "json", "path": "plugins/ai-node-factory/package-lock.json", "jsonpath": "$.version" },

@@ -18,6 +18,11 @@
       "dependencies": ["review-diff"]
     },
     {
+      "name": "split-feature",
+      "source": "./plugins/split-feature",
+      "description": "Turn a feature idea into tickets of the right size, showing what can be done in parallel."
+    },
+    {
       "name": "ai-node-factory",
       "source": {
         "source": "archive",
