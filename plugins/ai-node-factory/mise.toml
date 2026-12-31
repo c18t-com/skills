@@ -1,0 +1,140 @@
+[tools]
+"aqua:rhysd/actionlint" = "1.7.12"
+buf = "1.76.0"
+go = "1.27.5"
+"go:github.com/go-gremlins/gremlins/cmd/gremlins" = "0.10.2"
+golangci-lint = "2.16.0"
+node = "26.15.1"
+"npm:@fission-ai/openspec" = "2.4.2"
+shellcheck = "0.12.0"
+
+[tasks.hooks]
+description = "Enable the git hooks, which keep main safe and run the fast checks before a push (once per clone)"
+run = "git config core.hooksPath .githooks"
+
+[tasks.install]
+description = "Install the packages and the browser of the tests"
+run = ["npm ci", "npx playwright install --with-deps chromium", "go -C server mod download"]
+
+[tasks.gen]
+description = "Generate the Go and TypeScript types from the .proto files"
+run = "buf generate"
+
+[tasks."build:page"]
+description = "Build the page, which the Go program carries"
+run = "npm run build"
+
+[tasks."build:here"]
+description = "Build the program into the plugin, for this machine only"
+depends = ["build:page"]
+run = "scripts/build.sh --here"
+
+[tasks.build]
+description = "Build the program into the plugin, for every system"
+depends = ["build:page"]
+run = "scripts/build.sh"
+
+[tasks.package]
+description = "Build the zip of a release"
+depends = ["build"]
+run = "scripts/package.sh"
+
+[tasks."package:test"]
+description = "Test the zip of a release"
+run = "scripts/test-package.sh"
+
+[tasks."lint:web"]
+run = "npm run lint"
+
+[tasks."lint:proto"]
+run = "buf lint"
+
+[tasks."lint:unused"]
+run = "npx knip --no-progress"
+
+[tasks."lint:workflows"]
+run = "actionlint"
+
+[tasks."lint:scripts"]
+run = "shellcheck scripts/*.sh ../../.githooks/* .claude/hooks/*.sh"
+
+[tasks."lint:server"]
+depends = ["build:page"]
+dir = "server"
+run = ["golangci-lint fmt --diff", "golangci-lint run", "go fix -diff ./..."]
+
+[tasks.lint]
+description = "Lint the code and check its format"
+depends = ["lint:*"]
+
+[tasks.typecheck]
+description = "Check the types of the page"
+run = "npm run typecheck"
+
+[tasks."test:web"]
+run = "npm test"
+
+[tasks."test:server"]
+depends = ["build:page"]
+run = "scripts/test-server.sh"
+
+[tasks.fuzz]
+description = "Look for inputs that break the server, FUZZTIME for each test (30s)"
+dir = "server"
+run = [
+  "go test -run '^$' -fuzz '^FuzzOnlyAcceptedCommandsRun$' -fuzztime ${FUZZTIME:-30s} ./run",
+  "go test -run '^$' -fuzz '^FuzzOnlyListedFilesChange$' -fuzztime ${FUZZTIME:-30s} ./run",
+  "go test -run '^$' -fuzz '^FuzzChanges$' -fuzztime ${FUZZTIME:-30s} .",
+  "go test -run '^$' -fuzz '^FuzzRepository$' -fuzzminimizetime 10x -fuzztime ${FUZZTIME:-30s} .",
+  "go test -run '^$' -fuzz '^FuzzUsageFile$' -fuzzminimizetime 10x -fuzztime ${FUZZTIME:-30s} .",
+  "go test -run '^$' -fuzz '^FuzzImport$' -fuzztime ${FUZZTIME:-30s} ./library",
+  "go test -run '^$' -fuzz '^FuzzEdits$' -fuzzminimizetime 10x -fuzztime ${FUZZTIME:-30s} ./editor",
+  "go test -run '^$' -fuzz '^FuzzAnswers$' -fuzzminimizetime 10x -fuzztime ${FUZZTIME:-30s} ./editor",
+  "go test -run '^$' -fuzz '^FuzzUndo$' -fuzzminimizetime 10x -fuzztime ${FUZZTIME:-30s} ./editor",
+]
+
+[tasks.mutation]
+description = "Break the logic of the server on purpose and list what its tests do not see (slow: ci does it every Monday)"
+dir = "server"
+run = "gremlins unleash --schemata --output-statuses l ./canvas ./editor ./library ./run ./runs ./workflow"
+
+[tasks."test:plugin"]
+description = "Test the module of the plugin in Claude Code, without an account"
+depends = ["build:here"]
+run = "mkdir -p reports && npx claude plugin validate plugin && npx claude plugin test plugin > reports/plugin.log 2>&1 || { cat reports/plugin.log; exit 1; }"
+
+[tasks.test]
+description = "Run the tests"
+depends = ["test:*"]
+
+[tasks.e2e]
+description = "Run the tests in a browser, against the real program: all of them, or those of a file or a name (e2e/run.spec.ts -g name)"
+depends = ["build:here"]
+run = "npm run e2e --"
+
+[tasks.trial]
+description = "Make a real Claude follow a path and draw workflows, on your own account (about 5 minutes)"
+depends = ["build:here"]
+dir = "server"
+run = "go test -tags trial -run TestTrial -count 1 -timeout 30m -v ."
+
+[tasks.scenarios]
+description = "Check that each scenario of the specs has its passing test"
+depends = ["test", "e2e"]
+run = "npm run scenarios"
+
+[tasks.specs]
+description = "Validate the OpenSpec specs"
+run = "openspec validate --all --strict --no-interactive"
+
+[tasks.check]
+description = "Run every check but the tests in a browser (less than a minute)"
+depends = ["lint", "typecheck", "test", "specs"]
+
+[tasks."check:all"]
+description = "Run every check, as ci does (about 3 minutes)"
+depends = ["check", "scenarios"]
+
+[tasks.format]
+description = "Format the code"
+run = ["npm run format", "cd server && go fix ./... && golangci-lint fmt"]

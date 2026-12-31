@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["web/src/main.tsx", "plugin/hooks/register.js", "plugin/tests/*.ts", "scripts/*.ts"],
+  "project": ["{web,e2e,scripts,plugin}/**/*.{ts,tsx,js,css}"],
+  "ignore": ["web/src/gen/**", "web/src/components/ui/**"],
+  "ignoreDependencies": ["claude-code"]
+}

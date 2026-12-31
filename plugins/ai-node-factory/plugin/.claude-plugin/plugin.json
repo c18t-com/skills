@@ -1,0 +1,6 @@
+{
+  "name": "ai-node-factory",
+  "version": "0.8.0",
+  "description": "Draw a workflow and have your Claude session follow it step by step.",
+  "license": "MIT"
+}

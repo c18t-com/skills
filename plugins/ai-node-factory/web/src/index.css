@@ -1,0 +1,840 @@
+@layer theme, base, xyflow, components, utilities;
+
+@import "tailwindcss";
+@import "@xyflow/react/style.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-work: var(--work);
+  --color-you: var(--you);
+  --color-on-you: var(--on-you);
+  --color-done: var(--done);
+  --color-decision: var(--decision);
+  --color-check: var(--check);
+  --color-nested: var(--nested);
+  --color-canvas: var(--canvas);
+  --font-heading: var(--font-sans);
+  --font-sans: "Geist Variable", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --work: oklch(0.55 0.19 258);
+  --you: oklch(0.52 0.12 70);
+  --on-you: oklch(1 0 0);
+  --done: oklch(0.52 0.13 155);
+  --decision: oklch(0.54 0.1 195);
+  --check: oklch(0.55 0.15 320);
+  --nested: oklch(0.58 0.15 40);
+  --canvas: oklch(0.965 0.003 260);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.55 0.23 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  color-scheme: dark;
+  --work: oklch(0.7 0.16 258);
+  --you: oklch(0.8 0.14 78);
+  --on-you: oklch(0 0 0);
+  --done: oklch(0.77 0.14 155);
+  --decision: oklch(0.78 0.1 195);
+  --check: oklch(0.77 0.12 320);
+  --nested: oklch(0.76 0.13 40);
+  --canvas: oklch(0.155 0.006 265);
+  --background: oklch(0.18 0.006 265);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.225 0.008 265);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.235 0.008 265);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.285 0.009 265);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.27 0.009 265);
+  --muted-foreground: oklch(0.73 0.012 265);
+  --accent: oklch(0.29 0.01 265);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.165 0.006 265);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.265 0.01 265);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  button:not(:disabled),
+  summary,
+  [role="button"],
+  [role="switch"],
+  input[type="checkbox"]:not(:disabled),
+  label:has(input[type="checkbox"], [role="switch"], [role="checkbox"]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .react-flow {
+    --xy-background-color: var(--canvas);
+    --xy-selection-background-color: color-mix(
+      in oklch,
+      var(--work) 12%,
+      transparent
+    );
+    --xy-selection-border: 1px solid var(--work);
+  }
+  /* A link in front of the others stays behind the cards. */
+  .react-flow__edges {
+    isolation: isolate;
+  }
+  .react-flow__handle {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--muted-foreground);
+    background: var(--card);
+    transition:
+      border-color 150ms,
+      background 150ms,
+      scale 150ms;
+  }
+  /* The visible dot stays small, the area you can grab does not. */
+  .react-flow__handle::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 99px;
+  }
+  .react-flow__handle.connectable:hover,
+  .react-flow__handle.connectingto {
+    border-color: var(--work);
+    background: var(--work);
+    scale: 1.35;
+  }
+  /* What is added to the canvas, or removed from it. */
+  .react-flow__node.fresh,
+  .react-flow__edge.fresh > path {
+    animation: fresh-step 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--wait, 0ms);
+  }
+  .react-flow__node.leaving,
+  .react-flow__edge.leaving {
+    animation: fresh-step 200ms ease-in reverse both;
+    pointer-events: none !important;
+  }
+  /* Flows toward the next step for as long as the link is highlighted. */
+  .edge-highlight {
+    fill: none;
+    stroke: var(--work);
+    stroke-width: 2.5;
+    stroke-dasharray: 6 8;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms;
+    animation: edge-run 800ms linear infinite paused;
+  }
+  .edge-highlight[data-on] {
+    opacity: 1;
+    animation-play-state: running;
+  }
+  .edge-moving {
+    stroke-dasharray: 6 8;
+    animation: edge-run 600ms linear infinite;
+  }
+  .node-work::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--turn),
+      transparent 40%,
+      var(--work) 85%,
+      transparent
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: node-turn 2s linear infinite;
+    pointer-events: none;
+  }
+  .node-you {
+    animation: node-call 2s ease-in-out infinite;
+  }
+}
+
+@layer components {
+  .live-pop {
+    transform-origin: 0% 50%;
+    animation: live-pop 420ms cubic-bezier(0.34, 1.5, 0.64, 1);
+  }
+  .live-count {
+    animation: live-count 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .live-dot {
+    animation: live-dot 1s ease-in-out infinite;
+  }
+  .live-think {
+    animation: live-think 1.6s ease-in-out infinite;
+  }
+  .live-read {
+    animation: live-read 1.1s ease-in-out infinite;
+  }
+  .live-edit {
+    animation: live-edit 420ms ease-in-out infinite alternate;
+  }
+  .live-run {
+    animation: live-think 700ms ease-in-out infinite;
+  }
+  /* The text of the bubble slides inside it, which stays. */
+  .bubble-comes {
+    animation: bubble-comes 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  /* SLIDING in activity.tsx is as long. */
+  .bubble-leaves {
+    animation: bubble-leaves 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .row-enters {
+    animation: row-enters 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .row-shifts {
+    animation: row-shifts 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .helper-comes {
+    animation: helper-comes 340ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  /* LEAVING in helpers.tsx is as long. */
+  .helper-leaves {
+    animation: helper-leaves 200ms ease-in forwards;
+  }
+}
+@keyframes bubble-comes {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes bubble-leaves {
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes row-enters {
+  from {
+    opacity: 0;
+    transform: translateY(-44px) scale(1.15);
+  }
+}
+@keyframes row-shifts {
+  from {
+    transform: translateX(-38px);
+  }
+}
+@keyframes helper-comes {
+  from {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.8);
+  }
+}
+@keyframes helper-leaves {
+  to {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.8);
+  }
+}
+@layer components {
+  .far-name {
+    display: none;
+  }
+  /* Below this zoom the details are unreadable: the name takes the whole card. */
+  .react-flow[data-far]
+    .card-node
+    > :not(.react-flow__handle, .far-name, .wave) {
+    visibility: hidden;
+  }
+  .react-flow[data-far] .far-name {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 4px 10px;
+    text-align: center;
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+/* The wave: from the step left to the step reached, through their link. */
+@layer components {
+  .wave {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .wave-left,
+  .wave-reached {
+    position: absolute;
+    width: 640px;
+    height: 640px;
+    margin: -320px;
+    border-radius: 50%;
+    opacity: 0;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, currentcolor 10%, transparent) 55%,
+      color-mix(in oklab, currentcolor 48%, transparent) 94%,
+      transparent
+    );
+    animation: wave-disc 1240ms cubic-bezier(0.3, 0.4, 0.3, 1);
+  }
+  /* From its check mark. */
+  .wave-left {
+    top: 26px;
+    left: calc(100% - 24px);
+    color: var(--done);
+  }
+  .wave-reached {
+    top: 0;
+    left: 50%;
+    animation-duration: 1520ms;
+    animation-delay: 940ms;
+  }
+  .wave-link {
+    fill: none;
+    stroke: var(--done);
+    stroke-linecap: round;
+    stroke-dasharray: 1 1;
+    opacity: 0;
+    pointer-events: none;
+    animation:
+      wave-draw 760ms cubic-bezier(0.6, 0, 0.2, 1) 260ms both,
+      wave-swell 1280ms ease-in-out 260ms both;
+  }
+  .wave-dots {
+    position: absolute;
+    z-index: -1;
+    width: 960px;
+    height: 960px;
+    margin: -480px;
+    background: radial-gradient(circle, currentcolor 1.5px, transparent 2px) 0
+      0/24px 24px;
+    opacity: 0;
+    pointer-events: none;
+    mask: radial-gradient(
+      circle,
+      transparent calc(var(--reach) - 90px),
+      #000 var(--reach),
+      transparent calc(var(--reach) + 14px)
+    );
+    animation: wave-dots 2000ms cubic-bezier(0.2, 0.6, 0.4, 1) 940ms;
+  }
+  /* The step reached lights up with the wave, not before. */
+  .card-node[data-reached] {
+    transition-delay: 940ms;
+    animation: wave-dip 840ms ease-out 940ms;
+  }
+  .node-work[data-reached]::before {
+    animation:
+      node-turn 2s linear infinite,
+      fresh-step 600ms 940ms backwards;
+  }
+}
+/* Markdown, rendered: a file, or what Claude says. */
+@layer components {
+  .prose-doc {
+    max-width: 70ch;
+    margin-inline: auto;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .prose-any {
+    overflow-wrap: anywhere;
+    > * + * {
+      margin-top: 0.9em;
+    }
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-weight: 600;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    h1 {
+      font-size: 1.75em;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.25em;
+      margin-top: 1.9em;
+    }
+    h3,
+    h4 {
+      margin-top: 1.5em;
+    }
+    ul,
+    ol {
+      padding-left: 1.4em;
+    }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
+    li + li {
+      margin-top: 0.3em;
+    }
+    li::marker {
+      color: var(--muted-foreground);
+    }
+    .contains-task-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    input[type="checkbox"] {
+      margin-right: 0.6em;
+      accent-color: var(--done);
+    }
+    a {
+      color: var(--work);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--muted);
+      border-radius: 4px;
+      padding: 0.15em 0.35em;
+    }
+    pre {
+      overflow-x: auto;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9em 1.1em;
+      line-height: 1.55;
+      code {
+        background: none;
+        padding: 0;
+      }
+    }
+    table {
+      width: 100%;
+      font-size: 0.93em;
+      border-collapse: collapse;
+    }
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.5em 0.9em 0.5em 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-weight: 600;
+    }
+    blockquote {
+      color: var(--muted-foreground);
+      font-style: italic;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    /* What the last version changed. */
+    [data-new] {
+      background: color-mix(in oklab, var(--done) 16%, transparent);
+      border-radius: 4px;
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--done) 16%, transparent);
+    }
+  }
+  /* At the size of the conversation, whose titles stay small. */
+  .prose-words {
+    white-space: normal;
+    > * + * {
+      margin-top: 0.6em;
+    }
+    > p + :is(ul, ol) {
+      margin-top: 0.2em;
+    }
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-size: 1em;
+    }
+    > * + :is(h1, h2, h3, h4) {
+      margin-top: 1em;
+    }
+    li + li {
+      margin-top: 0.15em;
+    }
+    pre {
+      padding: 0.5em 0.75em;
+    }
+    /* Claude ends its lines where it wants them to end. */
+    p,
+    li:not(:has(> :is(ul, ol, p, pre))) {
+      white-space: pre-line;
+      br {
+        display: none;
+      }
+    }
+  }
+}
+
+/* A file or a diff, drawn by @pierre/diffs. */
+@layer components {
+  .code-view {
+    --diffs-font-size: 13px;
+    --diffs-line-height: 21px;
+    display: block;
+  }
+}
+
+/* Small scenes that show what a step does. Each part shares the same loop, shifted by --at. */
+@layer components {
+  .demo-go,
+  .demo-hit,
+  .demo-pop {
+    animation: demo-go var(--loop, 4s) cubic-bezier(0.65, 0, 0.35, 1)
+      var(--at, 0s) infinite both;
+  }
+  .demo-hit {
+    animation-name: demo-hit;
+  }
+  .demo-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: demo-pop;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes demo-go {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  5%,
+  28% {
+    opacity: 1;
+  }
+  32%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes demo-hit {
+  0%,
+  28%,
+  62%,
+  100% {
+    stroke: var(--line);
+    fill: var(--card);
+  }
+  34%,
+  52% {
+    stroke: var(--tone);
+    fill: color-mix(in oklab, var(--tone) 20%, var(--card));
+  }
+}
+@keyframes demo-pop {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  36%,
+  52% {
+    opacity: 1;
+    transform: none;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes fresh-step {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes live-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.5);
+  }
+}
+@keyframes live-count {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes live-dot {
+  0%,
+  60%,
+  100% {
+    transform: none;
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+@keyframes live-think {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes live-read {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  82% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes live-edit {
+  from {
+    transform: translate(-1px, 1px) rotate(-14deg);
+  }
+  to {
+    transform: translate(1px, -1px) rotate(12deg);
+  }
+}
+
+@keyframes wave-disc {
+  from {
+    opacity: 1;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+@keyframes wave-draw {
+  from {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wave-swell {
+  from,
+  to {
+    stroke-width: 2.5;
+  }
+  45% {
+    stroke-width: 9;
+  }
+}
+@property --reach {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes wave-dots {
+  from {
+    --reach: 60px;
+    opacity: 1;
+  }
+  to {
+    --reach: 430px;
+    opacity: 0;
+  }
+}
+@keyframes wave-dip {
+  25% {
+    transform: translateY(3px);
+  }
+}
+
+@property --turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes node-turn {
+  to {
+    --turn: 360deg;
+  }
+}
+@keyframes node-call {
+  50% {
+    box-shadow: 0 6px 28px color-mix(in oklch, var(--you) 35%, transparent);
+  }
+}
+@keyframes edge-run {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+/* Screens, lists and panels that change: where a thing comes from, where it goes. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(*) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(.leaves) {
+  animation: leaves 160ms ease-in both;
+}
+::view-transition-new(.comes) {
+  animation: comes 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes comes {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes leaves {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .edge-highlight {
+    stroke-dasharray: none;
+  }
+  .bubble-leaves,
+  .helper-leaves {
+    opacity: 0;
+  }
+}
+
+/* Outside the layers, to win over the canvas library: a step opens on click, and moves when dragged. */
+.react-flow__node.react-flow__node-card:not(.dragging) {
+  cursor: pointer;
+}
+.react-flow__minimap {
+  cursor: grab;
+}

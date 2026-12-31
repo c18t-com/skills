@@ -1,0 +1,53 @@
+version: "2"
+run:
+  build-tags: [trial]
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - durationcheck
+    - errorlint
+    - exhaustive
+    - forcetypeassert
+    - gocognit
+    - makezero
+    - nestif
+    - nilerr
+    - nolintlint
+    - revive
+    - unconvert
+    - unparam
+    - usetesting
+    - wastedassign
+  settings:
+    exhaustive:
+      default-signifies-exhaustive: true
+    gocognit:
+      min-complexity: 25
+    revive:
+      rules:
+        - name: file-length-limit
+          arguments:
+            - max: 600
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    rules:
+      # Tests are long lists of cases.
+      - path: _test\.go
+        linters: [gocognit, forcetypeassert, unparam]
+      - path: fakeclaude/
+        linters: [forcetypeassert]
+
+formatters:
+  enable:
+    - goimports
+    - golines
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/c18t-com/ai-node-factory
+    golines:
+      max-len: 120

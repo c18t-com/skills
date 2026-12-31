@@ -1,0 +1,189 @@
+syntax = "proto3";
+
+package factory.v1;
+
+import "factory/v1/conversation.proto";
+import "factory/v1/drawing.proto";
+import "factory/v1/edit.proto";
+import "factory/v1/workflow.proto";
+
+option go_package = "github.com/c18t-com/ai-node-factory/server/gen/factory/v1;factoryv1";
+
+service WorkflowService {
+  // WatchWorkflow sends the workflow at once, then each time something about it changes.
+  rpc WatchWorkflow(WatchWorkflowRequest) returns (stream WatchWorkflowResponse) {}
+  // LoadOtherVersion gives up the changes of this session, for those saved by another one.
+  rpc LoadOtherVersion(LoadOtherVersionRequest) returns (LoadOtherVersionResponse) {}
+  // KeepAsCopy saves the changes of this session as a new workflow, and leaves the original to the other one.
+  rpc KeepAsCopy(KeepAsCopyRequest) returns (KeepAsCopyResponse) {}
+  rpc ExportWorkflow(ExportWorkflowRequest) returns (ExportWorkflowResponse) {}
+  // ImportWorkflow adds a new workflow, or says why the file is refused.
+  rpc ImportWorkflow(ImportWorkflowRequest) returns (ImportWorkflowResponse) {}
+  // CreateWorkflow adds a workflow with a start, one step to fill in and an end.
+  rpc CreateWorkflow(CreateWorkflowRequest) returns (CreateWorkflowResponse) {}
+  // DeleteWorkflow can be undone by RestoreWorkflow.
+  rpc DeleteWorkflow(DeleteWorkflowRequest) returns (DeleteWorkflowResponse) {}
+  rpc RestoreWorkflow(RestoreWorkflowRequest) returns (RestoreWorkflowResponse) {}
+  // EditWorkflow makes one change and saves it.
+  rpc EditWorkflow(EditWorkflowRequest) returns (EditWorkflowResponse) {}
+  // UndoEdit goes back before the last change, whoever made it.
+  rpc UndoEdit(UndoEditRequest) returns (UndoEditResponse) {}
+  rpc RedoEdit(RedoEditRequest) returns (RedoEditResponse) {}
+  // SendMessage tells Claude how the workflow should be. Its answer comes with the workflow.
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse) {}
+  // SendAgain gives Claude the last message again, when it stopped, or was stopped, before answering.
+  rpc SendAgain(SendAgainRequest) returns (SendAgainResponse) {}
+  // StopAnswer keeps Claude from answering the last message, which can then be sent again.
+  rpc StopAnswer(StopAnswerRequest) returns (StopAnswerResponse) {}
+  // ClearConversation empties the conversation of a workflow. It is refused while a message waits for its answer.
+  rpc ClearConversation(ClearConversationRequest) returns (ClearConversationResponse) {}
+  // RestoreConversation brings back what the last clear removed, before what was said since.
+  rpc RestoreConversation(RestoreConversationRequest) returns (RestoreConversationResponse) {}
+}
+
+message WatchWorkflowRequest {
+  string id = 1;
+}
+
+message WatchWorkflowResponse {
+  Workflow workflow = 1;
+  // Empty when the workflow can be started.
+  repeated Problem problems = 2;
+  SaveState save_state = 3;
+  Drawing drawing = 4;
+  // Goes up at each change, so that the page knows which of its changes are in.
+  uint32 version = 5;
+  bool can_undo = 6;
+  bool can_redo = 7;
+  Conversation conversation = 8;
+  // What each Claude step uses, by step, once it follows the workflow.
+  map<string, ClaudeStep> uses = 9;
+  // A run of this workflow that had begun has ended: improvements can be asked from it.
+  bool has_runs = 10;
+}
+
+message Problem {
+  string step_id = 1;
+  string text = 2;
+}
+
+enum SaveState {
+  SAVE_STATE_UNSPECIFIED = 0;
+  SAVE_STATE_SAVED = 1;
+  // The disk refused the last change: it is tried again until it succeeds.
+  SAVE_STATE_NOT_SAVED = 2;
+  // Nothing is saved until the developer chooses a version.
+  SAVE_STATE_CHANGED_ELSEWHERE = 3;
+}
+
+message LoadOtherVersionRequest {
+  string id = 1;
+}
+
+message LoadOtherVersionResponse {}
+
+message KeepAsCopyRequest {
+  string id = 1;
+}
+
+message KeepAsCopyResponse {
+  string id = 1;
+}
+
+message ExportWorkflowRequest {
+  string id = 1;
+}
+
+message ExportWorkflowResponse {
+  bytes file = 1;
+}
+
+message ImportWorkflowRequest {
+  bytes file = 1;
+}
+
+message ImportWorkflowResponse {
+  string id = 1;
+}
+
+message CreateWorkflowRequest {}
+
+message CreateWorkflowResponse {
+  string id = 1;
+}
+
+message DeleteWorkflowRequest {
+  string id = 1;
+}
+
+message DeleteWorkflowResponse {}
+
+message RestoreWorkflowRequest {
+  string id = 1;
+}
+
+message RestoreWorkflowResponse {}
+
+message EditWorkflowRequest {
+  string id = 1;
+  Edit edit = 2;
+  // Changes that follow each other in the same gesture, such as typing in a field, are undone together.
+  string gesture = 3;
+}
+
+message EditWorkflowResponse {
+  // The first version that has the change.
+  uint32 version = 1;
+  // Steps and groups added by the change.
+  repeated string added = 2;
+}
+
+message UndoEditRequest {
+  string id = 1;
+}
+
+message UndoEditResponse {}
+
+message RedoEditRequest {
+  string id = 1;
+}
+
+message RedoEditResponse {}
+
+message SendMessageRequest {
+  string workflow = 1;
+  string text = 2;
+  // The step it is about, or else the whole workflow.
+  string step = 3;
+  // Asks for improvements from the past runs: the server then ignores text and step.
+  bool from_runs = 4;
+}
+
+message SendMessageResponse {}
+
+message SendAgainRequest {
+  string workflow = 1;
+}
+
+message SendAgainResponse {}
+
+message StopAnswerRequest {
+  string workflow = 1;
+}
+
+message StopAnswerResponse {}
+
+message ClearConversationRequest {
+  string workflow = 1;
+}
+
+message ClearConversationResponse {
+  // cleared counts the messages removed.
+  uint32 cleared = 1;
+}
+
+message RestoreConversationRequest {
+  string workflow = 1;
+}
+
+message RestoreConversationResponse {}

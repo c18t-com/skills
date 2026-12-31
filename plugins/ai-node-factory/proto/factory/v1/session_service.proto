@@ -1,0 +1,217 @@
+syntax = "proto3";
+
+package factory.v1;
+
+import "factory/v1/drawing.proto";
+import "factory/v1/workflow.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/c18t-com/ai-node-factory/server/gen/factory/v1;factoryv1";
+
+// SessionService gives what surrounds every screen: the session, its runs and the workflows.
+service SessionService {
+  // WatchSession sends the whole state at once, then each time it changes.
+  rpc WatchSession(WatchSessionRequest) returns (stream WatchSessionResponse) {}
+  // SetArrangement keeps how the page is arranged, for every session.
+  rpc SetArrangement(SetArrangementRequest) returns (SetArrangementResponse) {}
+  // SetDraft keeps a request that is not started yet, for this folder.
+  rpc SetDraft(SetDraftRequest) returns (SetDraftResponse) {}
+  // Search finds runs by their request and workflows by their name, whatever the capitals and the accents.
+  rpc Search(SearchRequest) returns (SearchResponse) {}
+  // OpenSession gives the address that opens the page of a session, once.
+  rpc OpenSession(OpenSessionRequest) returns (OpenSessionResponse) {}
+  // StopSession ends the server of a session. Its run is paused, and Claude stays open in its terminal.
+  rpc StopSession(StopSessionRequest) returns (StopSessionResponse) {}
+}
+
+message WatchSessionRequest {}
+
+message WatchSessionResponse {
+  // Name of the folder, without what is above it.
+  string folder = 1;
+  string title = 2;
+  Listening listening = 3;
+  repeated RunLine runs = 4;
+  repeated WorkflowCard workflows = 5;
+  Arrangement arrangement = 6;
+  Draft draft = 7;
+  // The session is over: this is the last message.
+  bool ended = 8;
+  // Every session of the machine that has a page, this one included.
+  repeated SessionLine sessions = 9;
+  Status status = 10;
+  // Runs that wait for the developer by themselves, not through the one they started.
+  uint32 waiting = 11;
+  // How many arrangements and drafts this server has kept.
+  uint32 saves = 12;
+}
+
+// Status is how the server is doing. The time and the memory are updated every minute, the figures at each change.
+message Status {
+  // Where the page is, without what opens it.
+  string address = 1;
+  string version = 2;
+  uint32 megabytes = 3;
+  // How long the server has been running, in words.
+  string running_for = 4;
+  Figures figures = 5;
+}
+
+// Figures sum up what the runs of the repository did over the last 7 days, today included.
+message Figures {
+  // Runs that reached their end, without those that another run started.
+  uint32 finished = 1;
+  // Runs that the developer ended early.
+  uint32 stopped = 2;
+  // Median time from the start to the end of a finished run, in words. Empty without any.
+  string usual_duration = 3;
+  // Lines added and removed, together then apart.
+  uint32 lines = 4;
+  uint32 added = 5;
+  uint32 removed = 6;
+  uint32 commands = 7;
+  // Commands that failed, not runs.
+  uint32 failed = 8;
+  // The oldest first, today last.
+  repeated Day days = 9;
+  // Nothing happened at all.
+  bool empty = 10;
+
+  message Day {
+    // Such as Mon.
+    string name = 1;
+    // Runs finished on that day.
+    uint32 finished = 2;
+  }
+}
+
+message SessionLine {
+  string id = 1;
+  // The repository, or else the folder.
+  string name = 2;
+  // Empty outside of a worktree.
+  string worktree = 3;
+  // Waiting, working, or unspecified when it is ready for a run.
+  RunState state = 4;
+  // What it is on, or what it asks, in a few words.
+  string status = 5;
+  // The session of the page that receives this.
+  bool here = 6;
+  // Stopping it pauses a run.
+  bool has_run = 7;
+}
+
+enum Listening {
+  LISTENING_UNSPECIFIED = 0;
+  // Claude waits for the page.
+  LISTENING_WAITING = 1;
+  LISTENING_WORKING = 2;
+  // The skill has to be started again.
+  LISTENING_NOT = 3;
+}
+
+message RunLine {
+  string id = 1;
+  string title = 2;
+  string workflow = 3;
+  RunState state = 4;
+  // What it is on, or what it asks, in a few words.
+  string status = 5;
+  // Steps, without their settings.
+  repeated Step done = 6;
+  Step current = 7;
+  repeated Step next = 8;
+  // How many paths may follow, when the next step is not known yet.
+  uint32 paths = 9;
+  google.protobuf.Timestamp started_at = 10;
+  string parent = 11;
+  // It waits for the developer itself, not only for a run that it started.
+  bool waits = 12;
+}
+
+enum RunState {
+  RUN_STATE_UNSPECIFIED = 0;
+  RUN_STATE_WAITING = 1;
+  RUN_STATE_WORKING = 2;
+  RUN_STATE_QUEUED = 3;
+  RUN_STATE_PAUSED = 4;
+  RUN_STATE_FINISHED = 5;
+  RUN_STATE_STOPPED = 6;
+}
+
+message WorkflowCard {
+  // Without the settings of its steps.
+  Workflow preview = 1;
+  // Its description, or else its number of steps.
+  string subtitle = 2;
+  // How many problems keep it from being started.
+  uint32 problems = 3;
+  // What a request should mention.
+  repeated string mentions = 4;
+  Drawing drawing = 5;
+}
+
+message Arrangement {
+  Theme theme = 1;
+  bool sidebar_folded = 2;
+  // Width in pixels of each panel that was resized.
+  map<string, uint32> widths = 3;
+  // System notifications are on. The server fills it: on at first.
+  optional bool notifications = 4;
+}
+
+enum Theme {
+  // The one of the system.
+  THEME_UNSPECIFIED = 0;
+  THEME_LIGHT = 1;
+  THEME_DARK = 2;
+}
+
+message Draft {
+  string request = 1;
+  // Workflow chosen: the last one used in the folder until another is picked.
+  string workflow = 2;
+}
+
+message SetArrangementRequest {
+  Arrangement arrangement = 1;
+}
+
+message SetArrangementResponse {
+  // WatchSession has this arrangement once its own count is there.
+  uint32 saves = 1;
+}
+
+message SetDraftRequest {
+  Draft draft = 1;
+}
+
+message SetDraftResponse {
+  // Like that of SetArrangementResponse.
+  uint32 saves = 1;
+}
+
+message SearchRequest {
+  string text = 1;
+}
+
+message SearchResponse {
+  // Identifiers.
+  repeated string runs = 1;
+  repeated string workflows = 2;
+  repeated string sessions = 3;
+}
+
+message OpenSessionRequest {
+  string id = 1;
+}
+
+message OpenSessionResponse {
+  string address = 1;
+}
+
+message StopSessionRequest {
+  string id = 1;
+}
+
+message StopSessionResponse {}
