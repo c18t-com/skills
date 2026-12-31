@@ -41,7 +41,8 @@ by another AI, just run `next`.
 2. **Never answer for the user**, even when they tell you to invent.
    `"source": "user"` means they said it, and every value of `workflow.json`
    is one they gave. What you guess is `"assumed"`, and a business question
-   does not accept it: it stays open.
+   does not accept it: it stays open. "I think" or "probably" is not an
+   answer: ask again before you write it.
 3. **`approve` only after an explicit yes** given for that document once it
    exists and they were told where it is, with the name of the person. A yes
    given in advance is not one. `--force` only if they decide to go on after
@@ -55,7 +56,9 @@ by another AI, just run `next`.
 7. **Declare a dependency only if it is real**: "more logical first" is not one.
 8. **A ticket shipped alone breaks nothing that exists.** For each piece, ask
    what a user of today sees the day it ships without the others, and declare
-   it (`keeps`, `hidden`, `widens` and `removes` in `FORMATS.md`).
+   it (`keeps`, `hidden`, `widens` and `removes` in `FORMATS.md`). What the
+   user keeps for a time ("the old column until March") is a `widens` with the
+   piece that `removes` it: a promise made only in the conversation is lost.
 9. **In a regulated context**, do not say from memory what a regulation
    requires. Never fill in a test result, a signature or an approval.
 10. Do not change the code, commit, or create tickets in a tool without the

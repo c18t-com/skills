@@ -125,5 +125,6 @@ working as it is:
 {"files": {"src/contacts.py": {"src/export.py": "reads id, name and email: the three stay"}}}
 ```
 
-A file that would stop working goes in the `files` of the piece that makes it
-work again, with its `keeps`: the program then takes it off the list.
+A file that would stop working, or whose output would change (an order, a
+column, a format), goes in the `files` of the piece that changes it, with its
+`keeps`: the program then takes it off the list.

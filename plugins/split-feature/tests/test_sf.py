@@ -232,9 +232,40 @@ class Checks(Base):
         tickets, text = sf.build(example("spec.json"), plan, example("workflow.json"), [])[1:3]
         self.assertEqual([t["hidden"] for t in tickets], [False, True, False, False])
         self.assertIn("**Hidden until**: T3", text)
+        self.assertIn("Nobody can do these steps by hand while this ticket is hidden (until T3, T4)", text)
         self.assertIn("**Still works**", text)
         self.assertIn("| Still works | A finished batch", text)
         self.assertIn("- An approved batch stays Approved (src/batch.py:2)", text)
+
+    def test_nothing_is_written_through_a_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target, link = Path(tmp) / "target.txt", Path(tmp) / "tickets.json"
+            target.write_text("mine")
+            link.symlink_to(target)
+            self.assertRaises(sf.Unusable, sf.save, link, {})
+            self.assertEqual(target.read_text(), "mine")
+
+    def test_no_cell_of_the_sheet_can_run_as_a_formula(self):
+        flow = example("workflow.json")
+        flow["answers"]["fields"] = {"=Evil": " =1+1"}
+        sheet = sf.build(example("spec.json"), example("plan.json"), flow, [])[3]
+        self.assertIn("'=Evil", sheet)
+        self.assertIn("' =1+1", sheet)
+
+    def test_a_ticket_over_the_cap_is_said_with_its_reason(self):
+        flow, plan = example("workflow.json"), example("plan.json")
+        flow["override"] = {"cap": 5, "because": "small team"}
+        {p["id"]: p for p in plan["pieces"]}["C"]["cannot_cut"] = "one signature window"
+        text = sf.build(example("spec.json"), plan, flow, [])[2]
+        self.assertIn("weighs 6, over the cap of 5 (one signature window): the user decides to keep it", text)
+
+    def test_the_spec_lists_an_open_question_once(self):
+        spec = example("spec.json")
+        spec["more_questions"] = [{"question": "Where are refunds kept?", "who": "Dana", "answer": "", "source": "assumed"}]
+        still_open = sf.check_answers(spec, example("workflow.json"), None)[2]
+        text = sf.render_spec(spec, example("workflow.json"), still_open)
+        self.assertEqual(text.count("Where are refunds kept?"), 1)
+        self.assertNotIn("(?)", text)
 
     def test_an_open_question_is_written_once_in_a_ticket(self):
         spec = example("spec.json")

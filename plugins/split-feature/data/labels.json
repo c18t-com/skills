@@ -52,7 +52,8 @@
     "whole": "The whole split",
     "hidden_count": "hidden when shipped",
     "pick": "Select a ticket to see what it waits for, what it unblocks and what it must keep working.",
-    "critical_points": "points on the critical path"
+    "critical_points": "points on the critical path",
+    "hidden_tests": "Nobody can do these steps by hand while this ticket is hidden (until %s): until then, automated tests prove them."
   },
   "fr": {
     "goal": "But",
@@ -107,6 +108,7 @@
     "whole": "Tout le découpage",
     "hidden_count": "cachés à la livraison",
     "pick": "Clique un ticket pour voir ce qu'il attend, ce qu'il débloque et ce qu'il doit laisser marcher.",
-    "critical_points": "points sur le chemin critique"
+    "critical_points": "points sur le chemin critique",
+    "hidden_tests": "Personne ne peut faire ces étapes à la main tant que ce ticket est caché (jusqu'à %s) : d'ici là, des tests automatiques les prouvent."
   }
 }

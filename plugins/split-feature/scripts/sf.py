@@ -55,8 +55,14 @@ def load(path):
     return value
 
 
+def put(path, text):
+    if Path(path).is_symlink():  # a link planted in the specs folder would make the program overwrite a file elsewhere
+        raise Unusable("%s is a link: remove it" % path)
+    Path(path).write_text(text, encoding="utf-8")
+
+
 def save(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    put(path, json.dumps(value, indent=2, ensure_ascii=False) + "\n")
 
 
 def filled(value):
@@ -523,10 +529,13 @@ def render_spec(spec, flow, still_open):
     out += ["## %s" % lab["answers"], ""]
     for q in questions(flow):
         a = spec["answers"][q["id"]]
-        source = {"n/a": lab["na"], "open": "?"}.get(a["status"], a.get("source"))
+        if a["status"] == "open":  # listed once, under the open questions
+            continue
+        source = {"n/a": lab["na"]}.get(a["status"], a.get("source"))
         out.append("- **%s %s** %s (%s)" % (q["id"], q.get(lang, q["en"]), a["text"], ", ".join([source] + a.get("refs", []))))
     for i, q in enumerate(spec.get("more_questions", [])):
-        out.append("- **Q%d %s** %s (%s)" % (i + 1, q["question"], q.get("answer") or "?", q.get("source") or "?"))
+        if filled(q.get("answer")):
+            out.append("- **Q%d %s** %s (%s)" % (i + 1, q["question"], q["answer"], q.get("source") or "?"))
     for title, rows in ((lab["assumptions"], assumptions(spec, flow, [])),
                         (lab["open"], [(i, "%s (%s)" % (q.get(lang, q["en"]), a.get("who"))) for i, q, a in still_open])):
         if rows:
@@ -540,6 +549,10 @@ def build(spec, plan, flow, still_open):
     pieces, result = calculate(plan, flow)
     source, criteria, answers = {p["id"]: p for p in plan["pieces"]}, criteria_of(spec), flow["answers"]
     guesses, done = assumptions(spec, flow, still_open), []
+    cap = flow_settings(flow)["cap"]
+    result["warnings"] += ["%s weighs %g, over the cap of %g (%s): the user decides to keep it or to cut it" % (
+        t["id"], t["weight"], cap, "; ".join(source[p]["cannot_cut"] for p in t["pieces"] if filled(source[p].get("cannot_cut"))) or "grouped")
+        for t in result["tickets"] if t["weight"] > cap]
     rank = {c: i for i, c in enumerate(criteria)}
     shown = {t["id"] for t in result["tickets"] if not all(source[p].get("hidden") for p in t["pieces"])}
     after = calc.every_need({t["id"]: set(t["needs"]) for t in result["tickets"]})
@@ -571,6 +584,8 @@ def build(spec, plan, flow, still_open):
             rows += [(p["test"]["actor"], p["test"]["place"].strip(), p["id"], lab["keeps"], p["keeps"]["what"], "") for p in kept]
             body += ["", "**%s**" % lab["protocol"], ""] + table(["#", lab["actor"], lab["place"], lab["criterion"], lab["action"], lab["expected"], lab["result"]],
                                                                 [(i + 1,) + r for i, r in enumerate(rows)])
+            if hidden:
+                body += ["", lab["hidden_tests"] % ", ".join(openers[t["id"]])]
         files = sorted({f for p in inside_it for f in p.get("files", [])})
         for name, values in ((lab["files"], files), (lab["done"], answers["done"]), (lab["assumptions"], ["%s %s" % g for g in guesses])):
             if values:
@@ -596,10 +611,10 @@ def build(spec, plan, flow, still_open):
         out += ["", "## %s %s" % (t["id"], t["title"]), "", "%s %d, %g %s" % (lab["level"], t["level"], t["points"], lab["points"].lower()), "", t["body"]]
     sheet = io.StringIO()
     writer = csv.writer(sheet, lineterminator="\n")
-    writer.writerow(["id", "title", "level", "points", "blocked_by"] + list(answers["fields"]) + ["body"])
 
     def plain(value):  # a cell that starts like a formula would run in a spreadsheet
-        return "'" + value if isinstance(value, str) and value[:1] in "=+-@" and value else value
+        return "'" + value if isinstance(value, str) and value.lstrip()[:1] in tuple("=+-@") else value
+    writer.writerow([plain(v) for v in ["id", "title", "level", "points", "blocked_by"] + list(answers["fields"]) + ["body"]])
     for t in done:
         writer.writerow([plain(v) for v in [t["id"], t["title"], t["level"], "%g" % t["points"], " ".join(t["blocked_by"])] + list(t["fields"].values()) + [t["body"]]])
     sentences = {c: "%s %s, %s %s, %s %s" % (lab["given"], x["given"], lab["when"], x["when"], lab["then"], x["then"]) for c, (_, x) in criteria.items()}
@@ -643,7 +658,7 @@ class Work:
         return bool(self.state["approvals"].get("spec", {}).get("forced")) and self.approved("spec")[0]
 
     def write(self, name, text):
-        (self.dir / name).write_text(text, encoding="utf-8")
+        put(self.dir / name, text)
 
     def before_spec_approval(self):
         """The step that stands before the approval of the spec, or None. Also returns the open questions."""
@@ -698,7 +713,7 @@ class Work:
         if unread:
             return step("impact", "These files hold the name of a file the plan changes, and no piece changes them.",
                         "Read each one, then write one line on it in %s: why it keeps working as it is." % (self.dir / "impact.json"),
-                        "If it does not, add it to the 'files' of the piece that makes it work again, with its 'keeps'.", *ask_lines(unread, str))
+                        "If it does not, or if what it shows changes (an order, a column, a format), add it to the 'files' of the piece that changes it, with its 'keeps'.", *ask_lines(unread, str))
         result, tickets, text, sheet, page = build(self.spec, self.plan, self.flow, still_open)
         self.write("tickets.md", text)
         self.write("tickets.csv", sheet)
