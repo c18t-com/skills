@@ -20,6 +20,9 @@ updates:
       # The React compiler fails with Babel 8. To try again when it has a new version.
       - dependency-name: "@babel/core"
         update-types: [version-update:semver-major]
+      # typescript-eslint does not accept TypeScript 7. To try again when it does.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       react:
         patterns: [react, react-dom, "@types/react", "@types/react-dom"]
