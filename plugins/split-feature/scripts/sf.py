@@ -478,7 +478,9 @@ def calculate(plan, flow):
     needs, effort = calc.derive_needs(plan["pieces"], plan.get("contracts", {})), flow_effort(flow)
     pieces = {p["id"]: {"weight": calc.weigh_piece(p, effort), "needs": needs[p["id"]], "files": p.get("files", []),
                         "session": (p["test"]["actor"], p["test"]["place"].strip().lower())} for p in plan["pieces"]}
-    return pieces, calc.split(pieces, flow_settings(flow))
+    result, lab = calc.split(pieces, flow_settings(flow)), labels(flow)
+    result["warnings"] = [lab["warn_" + w[0]] % w[1:] for w in result["warnings"]]  # in the language of the tickets, where they are read
+    return pieces, result
 
 
 def after_split(plan, flow, pieces, result):
@@ -489,6 +491,8 @@ def after_split(plan, flow, pieces, result):
     if problems:
         return problems
     for t in result["tickets"]:
+        if len(t["pieces"]) > 1 and not filled((plan.get("titles") or {}).get(t["key"])):
+            problems.append('titles."%s" is missing: these pieces ship as one ticket, name what they give together' % t["key"])
         given = (plan.get("fields") or {}).get(t["key"], {})
         for name, value in flow["answers"]["fields"].items():
             if value == "ask" and not filled(given.get(name)):
@@ -550,8 +554,8 @@ def build(spec, plan, flow, still_open):
     source, criteria, answers = {p["id"]: p for p in plan["pieces"]}, criteria_of(spec), flow["answers"]
     guesses, done = assumptions(spec, flow, still_open), []
     cap = flow_settings(flow)["cap"]
-    result["warnings"] += ["%s weighs %g, over the cap of %g (%s): the user decides to keep it or to cut it" % (
-        t["id"], t["weight"], cap, "; ".join(source[p]["cannot_cut"] for p in t["pieces"] if filled(source[p].get("cannot_cut"))) or "grouped")
+    result["warnings"] += [lab["warn_cap"] % (
+        t["id"], t["weight"], cap, "; ".join(source[p]["cannot_cut"] for p in t["pieces"] if filled(source[p].get("cannot_cut"))) or lab["grouped"])
         for t in result["tickets"] if t["weight"] > cap]
     rank = {c: i for i, c in enumerate(criteria)}
     shown = {t["id"] for t in result["tickets"] if not all(source[p].get("hidden") for p in t["pieces"])}
@@ -725,9 +729,11 @@ class Work:
             "Settings: cap %g, minimum %g, group %s. Speed: %s." % (s["cap"], s["min"], s["group"], s["speed"])]
         summary += ["Warning: %s" % w for w in result["warnings"]]
         if not self.approved("plan")[0]:
+            over = [t["id"] for t in result["tickets"] if t["weight"] > s["cap"]]
             return step("approve plan", *summary, "Open %s for the user: it draws the tickets and their links. Then show %s." % (self.dir / "tickets.html", self.dir / "tickets.md"),
                         "To change the split, change plan.json, never the tickets.",
-                        "Only after their explicit yes: sf.py approve %s plan --by \"NAME\"" % self.dir)
+                        *(["%s over the cap: cut first (a first part can ship 'hidden'). If it truly cannot be cut, name it to the user with its size and its reason." % ", ".join(over)] if over else []),
+                        "Only after their explicit yes: sf.py approve %s plan --by \"NAME\"%s" % (self.dir, " --force (only if they chose to keep %s as it is)" % ", ".join(over) if over else ""))
         return step("done", *summary, "Files: tickets.html (the graph, to open), tickets.md (to read), tickets.csv (to import), tickets.json (for a program).",
                     "Creating them in %s is a separate action: ask the user first, and look for tickets that already exist." % self.flow["answers"]["tool"])
 
@@ -753,9 +759,12 @@ class Work:
             current = self.next()
             if not current.startswith(("STEP: approve plan", "STEP: done")):
                 raise Unusable("too early, the next step is:\n" + current)
+            over = "over the cap" in current  # the step says it when a ticket is
+            if over and not force:
+                raise Unusable("a ticket is over the cap. Cut it, or use --force if the user decided to keep it")
         if not filled(by):
             raise Unusable("--by needs the name of the person who said yes")
-        self.state["approvals"][what] = {"by": by, "on": date.today().isoformat(), "seal": self.approved(what)[1], "forced": bool(force and still_open)}
+        self.state["approvals"][what] = {"by": by, "on": date.today().isoformat(), "seal": self.approved(what)[1], "forced": bool(force and (over if what == "plan" else still_open))}
         save(self.dir / "state.json", self.state)
 
 

@@ -87,7 +87,8 @@
 - **`files`**: existing files it changes, `new:` before those to be created.
 - **`keeps`, `hidden`, `widens`, `removes`**: see below.
 - **`cannot_cut`**: on a piece over the cap, why it cannot be cut.
-- **`titles`, `fields`**: by ticket key, shown in `tickets.md` (`D+E`).
+- **`titles`, `fields`**: by ticket key, shown in `tickets.md` (`D+E`). A ticket
+  of several pieces needs its title: what they give together.
 
 ## A ticket shipped alone breaks nothing
 

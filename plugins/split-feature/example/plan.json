@@ -322,7 +322,9 @@
   "contracts": {},
   "existing": {},
   "titles": {
-    "D+E+F": "Approve or reject a batch, with its audit trail"
+    "D+E+F": "Approve or reject a batch, with its audit trail",
+    "A+B": "See a batch, for those who have the right",
+    "G+H": "Tell quality and export the batch record"
   },
   "fields": {}
 }

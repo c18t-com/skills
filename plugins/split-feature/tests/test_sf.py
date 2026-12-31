@@ -105,6 +105,24 @@ class Journey(Base):
         self.assertEqual(page.count('<path class="link'), 3)
         self.assertNotIn("http", page)  # nothing is fetched: the file is read offline
 
+    def test_a_ticket_over_the_cap_is_kept_only_if_the_user_decides(self):
+        self.start()
+        self.fill()
+        flow, plan = example("workflow.json"), example("plan.json")
+        flow["override"] = {"cap": 5, "min": 2, "because": "small team"}
+        for p in plan["pieces"]:
+            p["cannot_cut"] = "one window"
+        self.put("workflow.json", flow)
+        self.put("plan.json", plan)
+        run("approve", self.dir, "spec", "--by", "Ann")
+        self.step("approve plan", "over the cap of 5", "--force")
+        code, text = run("approve", self.dir, "plan", "--by", "Ann")
+        self.assertEqual(code, 1)
+        self.assertIn("over the cap", text)
+        self.assertEqual(run("approve", self.dir, "plan", "--by", "Ann", "--force")[0], 0)
+        self.step("done")
+        self.assertTrue(json.loads((self.dir / "state.json").read_text())["approvals"]["plan"]["forced"])
+
     def test_a_change_makes_approvals_fall(self):
         self.start()
         self.fill()
@@ -236,6 +254,22 @@ class Checks(Base):
         self.assertIn("**Still works**", text)
         self.assertIn("| Still works | A finished batch", text)
         self.assertIn("- An approved batch stays Approved (src/batch.py:2)", text)
+
+    def test_the_warnings_are_in_the_language_of_the_tickets(self):
+        flow, plan = example("workflow.json"), example("plan.json")
+        flow["answers"]["language"] = "fr"
+        flow["override"] = {"cap": 5, "because": "small team"}
+        {p["id"]: p for p in plan["pieces"]}["C"]["cannot_cut"] = "une seule fenêtre"
+        text = sf.build(example("spec.json"), plan, flow, [])[2]
+        self.assertIn("pèse 6, au-dessus du plafond de 5 (une seule fenêtre)", text)
+        self.assertIn("peuvent avancer en parallèle mais modifient les mêmes fichiers", text)
+        self.assertNotIn("weighs", text)
+
+    def test_a_ticket_of_several_pieces_needs_its_own_title(self):
+        plan = example("plan.json")
+        del plan["titles"]["A+B"]
+        pieces, result = sf.calculate(plan, example("workflow.json"))
+        self.assertEqual(sf.after_split(plan, example("workflow.json"), pieces, result), ['titles."A+B" is missing: these pieces ship as one ticket, name what they give together'])
 
     def test_nothing_is_written_through_a_link(self):
         with tempfile.TemporaryDirectory() as tmp:

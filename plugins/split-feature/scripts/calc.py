@@ -151,15 +151,15 @@ def split(pieces, flow):
     warnings = []
     for t in tickets:
         if t["weight"] < flow["min"]:
-            warnings.append("%s weighs %g, under the minimum of %g, and nothing could take it" % (t["id"], t["weight"], flow["min"]))
+            warnings.append(("small", t["id"], t["weight"], flow["min"]))
     before = every_need(needs)
     for i, j in combinations(range(len(groups)), 2):
         shared = {f for p in groups[i] for f in pieces[p]["files"]} & {f for p in groups[j] for f in pieces[p]["files"]}
         if shared and i not in before[j] and j not in before[i]:
-            warnings.append("T%d and T%d can run in parallel but change the same files: %s" % (i + 1, j + 1, ", ".join(sorted(shared))))
+            warnings.append(("shared", "T%d" % (i + 1), "T%d" % (j + 1), ", ".join(sorted(shared))))
     for n in range(1, max(level.values()) + 1):
         width = sum(1 for v in level.values() if v == n)
         if width > flow["parallel"]:
-            warnings.append("level %d has %d tickets for %d at a time: start with the critical path" % (n, width, flow["parallel"]))
+            warnings.append(("wide", n, width, flow["parallel"]))
     return {"tickets": tickets, "warnings": warnings, "total": sum(p["weight"] for p in pieces.values()),
             "critical": {"weight": weight, "tickets": ["T%d" % (i + 1) for i in chain], "fine": critical(pieces, fine)[0]}}

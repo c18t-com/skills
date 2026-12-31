@@ -46,13 +46,17 @@ by another AI, just run `next`.
 3. **`approve` only after an explicit yes** given for that document once it
    exists and they were told where it is, with the name of the person. A yes
    given in advance is not one. `--force` only if they decide to go on after
-   seeing the open questions.
+   seeing the open questions, or to keep a ticket over the cap after seeing
+   its size. `cannot_cut` is the exception: "they go together" is not a
+   reason, a first part can ship `hidden`.
 4. **Ask well**: at most the questions of the step, in the user's language and
    in the words of their feature, with options and what each one changes.
 5. **Point out contradictions** between two answers, or an answer and the code.
 6. **Cut into pieces** that each give something a person can check, as thin as
    possible: the program regroups them. Prefer a slice through all the layers
-   to one piece per layer.
+   to one piece per layer. A piece covers a criterion only if a person can
+   check it the day the piece ships: "there is an Import button" belongs to
+   the piece that builds the button, not to the one behind it.
 7. **Declare a dependency only if it is real**: "more logical first" is not one.
 8. **A ticket shipped alone breaks nothing that exists.** For each piece, ask
    what a user of today sees the day it ships without the others, and declare
