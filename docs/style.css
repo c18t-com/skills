@@ -85,7 +85,7 @@ h1 {
   text-wrap: pretty;
 }
 
-/* The deck: three cartridges, the chosen one sinks into the console */
+/* The deck: four cartridges, the chosen one sinks into the console */
 .deck {
   position: relative;
   min-width: 0;
@@ -99,7 +99,7 @@ h1 {
 }
 .cartridges {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.6rem, 2.5vw, 2rem);
   padding: 2.75rem clamp(0.5rem, 4vw, 3.5rem) 0;
   overflow: hidden;
@@ -123,6 +123,9 @@ h1 {
 }
 .pr {
   --color: var(--c18t-blue-600);
+}
+.split {
+  --color: color-mix(in oklab, var(--c18t-blue-600) 65%, var(--c18t-black));
 }
 .sticker {
   display: flex;
@@ -153,12 +156,14 @@ h1 {
 }
 #factory:checked ~ .cartridges .factory,
 #diff:checked ~ .cartridges .diff,
-#pr:checked ~ .cartridges .pr {
+#pr:checked ~ .cartridges .pr,
+#split:checked ~ .cartridges .split {
   translate: 0 34%;
 }
 #factory:focus-visible ~ .cartridges .factory,
 #diff:focus-visible ~ .cartridges .diff,
-#pr:focus-visible ~ .cartridges .pr {
+#pr:focus-visible ~ .cartridges .pr,
+#split:focus-visible ~ .cartridges .split {
   outline: 4px solid var(--c18t-white);
   outline-offset: -4px;
 }
@@ -190,12 +195,14 @@ h1 {
 }
 #factory:checked ~ .console .factory.screen,
 #diff:checked ~ .console .diff.screen,
-#pr:checked ~ .console .pr.screen {
+#pr:checked ~ .console .pr.screen,
+#split:checked ~ .console .split.screen {
   display: grid;
 }
 #factory:checked ~ .console .factory.command,
 #diff:checked ~ .console .diff.command,
-#pr:checked ~ .console .pr.command {
+#pr:checked ~ .console .pr.command,
+#split:checked ~ .console .split.command {
   display: flex;
 }
 h2 {
@@ -251,6 +258,20 @@ footer {
   .screen {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
+  }
+}
+/* Four names side by side on a phone */
+@media (max-width: 30rem) {
+  .cartridges {
+    gap: 0.4rem;
+    padding-inline: 0.25rem;
+  }
+  .cartridge,
+  .sticker {
+    padding: 0.4rem;
+  }
+  .name {
+    font-size: 0.74rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
