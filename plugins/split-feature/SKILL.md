@@ -45,10 +45,11 @@ by another AI, just run `next`.
    answer: ask again before you write it.
 3. **`approve` only after an explicit yes** given for that document once it
    exists and they were told where it is, with the name of the person. A yes
-   given in advance is not one. `--force` only if they decide to go on after
-   seeing the open questions, or to keep a ticket over the cap after seeing
-   its size. `cannot_cut` is the exception: "they go together" is not a
-   reason, a first part can ship `hidden`.
+   given in advance is not one, and neither is a yes that comes with a
+   change: make the change, show the new document, ask again. `--force` only
+   if they decide to go on after seeing the open questions, or to keep a
+   ticket over the cap after seeing its size. `cannot_cut` is the exception:
+   "they go together" is not a reason, a first part can ship `hidden`.
 4. **Ask well**: at most the questions of the step, in the user's language and
    in the words of their feature, with options and what each one changes.
 5. **Point out contradictions** between two answers, or an answer and the code.

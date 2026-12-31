@@ -705,7 +705,8 @@ class Work:
                         *["- %s %s (who: %s)" % (i, q["en"], a.get("who")) for i, q, a in still_open])
         if not self.approved("spec")[0]:
             return step("approve spec", "Read the code once more with the answers in mind: a new doubt goes in 'more_questions'.",
-                        "Then show %s to the user. Only after their explicit yes: sf.py approve %s spec --by \"NAME\"" % (self.dir / "spec.md", self.dir))
+                        "Then show %s to the user. A yes given before this version existed does not count: if it changed since, show it again." % (self.dir / "spec.md"),
+                        "Only after their explicit yes: sf.py approve %s spec --by \"NAME\"" % self.dir)
         problems = check_plan(self.plan, self.spec, self.flow, self.repo)
         if problems:
             return fix("pieces", "%s (format: FORMATS.md)" % (self.dir / "plan.json"), problems)
@@ -731,7 +732,7 @@ class Work:
         if not self.approved("plan")[0]:
             over = [t["id"] for t in result["tickets"] if t["weight"] > s["cap"]]
             return step("approve plan", *summary, "Open %s for the user: it draws the tickets and their links. Then show %s." % (self.dir / "tickets.html", self.dir / "tickets.md"),
-                        "To change the split, change plan.json, never the tickets.",
+                        "To change the split, change plan.json, never the tickets. A yes given before this version existed does not count.",
                         *(["%s over the cap: cut first (a first part can ship 'hidden'). If it truly cannot be cut, name it to the user with its size and its reason." % ", ".join(over)] if over else []),
                         "Only after their explicit yes: sf.py approve %s plan --by \"NAME\"%s" % (self.dir, " --force (only if they chose to keep %s as it is)" % ", ".join(over) if over else ""))
         return step("done", *summary, "Files: tickets.html (the graph, to open), tickets.md (to read), tickets.csv (to import), tickets.json (for a program).",

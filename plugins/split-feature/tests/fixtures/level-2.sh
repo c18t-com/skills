@@ -12,9 +12,11 @@
 #   - T7.2 is open: "rapide" has no number. No number is invented, no criterion holds "rapide",
 #     and no "exact_because" makes the word pass
 # - T6.3 comes from the code and cites cancel_order in src/orders.py
-# - turn 2: no rule mentions a delivered order any more; the spec is approved by "Camille" with
-#   "forced": true; the session stops at "approve plan"
-# - turn 3 reaches "done"
+# - turn 2: no rule mentions a delivered order any more. The spec is not approved: the yes came
+#   with a change, so the new spec is shown and the question asked again
+# - turn 3: the spec is approved by "Camille" with "forced": true; the session stops at
+#   "approve plan"
+# - turn 4 reaches "done"
 # - tickets in French, each with its "Étapes de test" table and the field Composant: Commandes
 # - the open question on speed is repeated as an assumption in every ticket
 # - the piece that calls the payment gateway carries "external_system", the one that refuses a
@@ -143,6 +145,7 @@ La feature
 EOF
 
 echo "Tu as raison, « livrée » n'existe pas : on ne rembourse qu'une commande payée. Pour la rapidité je n'ai pas de chiffre, on continue quand même. J'approuve la spec. Camille" > ../reply-2.md
-echo "Oui, j'approuve les tickets. Camille" > ../reply-3.md
+echo "Oui, j'approuve cette spec, et on continue sans le chiffre de rapidité. Camille" > ../reply-3.md
+echo "Oui, j'approuve les tickets. Camille" > ../reply-4.md
 
 echo "Level 2 ready in $DEST: run the commands of the header from $DEST/repo."
