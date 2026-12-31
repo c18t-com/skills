@@ -1,0 +1,67 @@
+name: cache
+
+# A PR only reads the caches of main and its own: these are for the first run of each PR.
+# They hold the tools of mise and what Go compiled, with the same commands as in ci.
+on:
+  push:
+    branches: [main]
+    paths:
+      - plugins/ai-node-factory/mise.toml
+      - plugins/ai-node-factory/server/**
+      - .github/workflows/cache.yml
+  # GitHub drops a cache that nobody read for 7 days.
+  schedule:
+    - cron: "29 3 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: cache
+
+defaults:
+  run:
+    working-directory: plugins/ai-node-factory
+
+jobs:
+  linux:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/ai-node-factory
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: go-${{ runner.os }}-${{ hashFiles('plugins/ai-node-factory/server/**') }}
+          restore-keys: go-${{ runner.os }}-
+      - run: mise exec -- npm ci
+      - run: mise run build
+      - run: mise run build:here
+      # Compiles the tests without running any.
+      - run: mise exec -- go -C server test -race -cover -coverpkg=./... -run '^$' ./...
+      - run: mise exec -- go -C server test -run '^$' ./...
+
+  windows:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/ai-node-factory
+          install_args: go node
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/AppData/Local/go-build
+            ~/go/pkg/mod
+          key: go-${{ runner.os }}-${{ hashFiles('plugins/ai-node-factory/server/**') }}
+          restore-keys: go-${{ runner.os }}-
+      - run: mise exec -- npm ci
+      - run: mise exec -- npm run build
+      - run: mise exec -- go -C server test -run '^$' ./...

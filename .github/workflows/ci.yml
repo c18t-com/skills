@@ -16,13 +16,16 @@ defaults:
     working-directory: plugins/ai-node-factory
 
 jobs:
-  # The tests of a plugin only run when it changed, or when the workflows did.
+  # Each job only runs when what it checks changed, and all of them when this file did.
   changes:
     runs-on: ubuntu-latest
     outputs:
       review-diff: ${{ steps.changes.outputs.review-diff }}
       pr-review: ${{ steps.changes.outputs.pr-review }}
-      ai-node-factory: ${{ steps.changes.outputs.ai-node-factory }}
+      factory: ${{ steps.changes.outputs.factory }}
+      factory-app: ${{ steps.changes.outputs.factory-app }}
+      factory-program: ${{ steps.changes.outputs.factory-program }}
+      zip: ${{ steps.changes.outputs.zip }}
     steps:
       # The merge of the PR, and main just before it.
       - uses: actions/checkout@v7
@@ -30,13 +33,26 @@ jobs:
           fetch-depth: 2
       - id: changes
         working-directory: .
+        env:
+          # Only moves the versions: what it releases was tested in its own PR. The zip is still built and tested.
+          RELEASE: ${{ github.head_ref == 'release-please--branches--main' && github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
-          changed() { git diff --quiet HEAD^1 HEAD -- .github/workflows "$@" && echo false || echo true; }
-          {
+          changed() { git diff --quiet HEAD^1 HEAD -- .github/workflows/ci.yml "$@" && echo false || echo true; }
+          factory=plugins/ai-node-factory
+          docs=(":(exclude,glob)$factory/*.md" ":(exclude)$factory/.agents" ":(exclude)$factory/.claude")
+          page=(":(exclude)$factory/e2e" ":(exclude)$factory/openspec" ":(exclude)$factory/web")
+          if [ "$RELEASE" = true ]; then
+            echo "zip=true"
+          else
             echo "review-diff=$(changed plugins/review-diff)"
             echo "pr-review=$(changed plugins/pr-review docs/palette.css)"
-            echo "ai-node-factory=$(changed plugins/ai-node-factory .githooks docs/palette.css)"
-          } | tee -a "$GITHUB_OUTPUT"
+            # Its lint also reads the git hooks and the workflows.
+            echo "factory=$(changed $factory .githooks .github/workflows docs/palette.css)"
+            echo "factory-app=$(changed $factory docs/palette.css "${docs[@]}")"
+            program=$(changed $factory "${docs[@]}" "${page[@]}")
+            echo "factory-program=$program"
+            echo "zip=$program"
+          fi | tee -a "$GITHUB_OUTPUT"
 
   review-diff:
     needs: changes
@@ -68,13 +84,21 @@ jobs:
 
   code:
     needs: changes
-    if: needs.changes.outputs.ai-node-factory == 'true'
+    if: needs.changes.outputs.factory == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
         with:
           working_directory: plugins/ai-node-factory
+      # Filled on main by cache.yml.
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: go-${{ runner.os }}-${{ hashFiles('plugins/ai-node-factory/server/**') }}
+          restore-keys: go-${{ runner.os }}-
       - run: mise exec -- npm ci
       - run: mise run gen && git diff --exit-code
       - run: "mise run lint ::: typecheck ::: test ::: specs"
@@ -88,13 +112,21 @@ jobs:
 
   build:
     needs: changes
-    if: needs.changes.outputs.ai-node-factory == 'true'
+    if: needs.changes.outputs.zip == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
         with:
           working_directory: plugins/ai-node-factory
+      # Filled on main by cache.yml.
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: go-${{ runner.os }}-${{ hashFiles('plugins/ai-node-factory/server/**') }}
+          restore-keys: go-${{ runner.os }}-
       - run: mise exec -- npm ci
       - run: mise run package
       - run: mise run package:test
@@ -102,7 +134,7 @@ jobs:
   # The commands of the checks, the files and the locks differ there.
   windows:
     needs: changes
-    if: needs.changes.outputs.ai-node-factory == 'true'
+    if: needs.changes.outputs.factory-program == 'true'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -110,13 +142,21 @@ jobs:
         with:
           working_directory: plugins/ai-node-factory
           install_args: go node
+      # Filled on main by cache.yml.
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/AppData/Local/go-build
+            ~/go/pkg/mod
+          key: go-${{ runner.os }}-${{ hashFiles('plugins/ai-node-factory/server/**') }}
+          restore-keys: go-${{ runner.os }}-
       - run: mise exec -- npm ci
       - run: mise exec -- npm run build
       - run: mise exec -- go -C server test ./...
 
   e2e:
     needs: changes
-    if: needs.changes.outputs.ai-node-factory == 'true'
+    if: needs.changes.outputs.factory-app == 'true'
     runs-on: ubuntu-latest
     strategy:
       # The other parts still tell what else is wrong.
@@ -130,6 +170,14 @@ jobs:
       - uses: jdx/mise-action@v5
         with:
           working_directory: plugins/ai-node-factory
+      # Filled on main by cache.yml.
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: go-${{ runner.os }}-${{ hashFiles('plugins/ai-node-factory/server/**') }}
+          restore-keys: go-${{ runner.os }}-
       - run: mise run install
       - run: mise run build:here
       - name: Run the tests
