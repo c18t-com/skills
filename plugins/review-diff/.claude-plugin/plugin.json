@@ -1,0 +1,11 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "review-diff",
+  "version": "0.8.0",
+  "description": "Full review of a change by groups of topics, each given to a colored subagent, then proof of the findings with tests.",
+  "author": {
+    "name": "c18t-com"
+  },
+  "license": "MIT",
+  "skills": "./skills/"
+}
