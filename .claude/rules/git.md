@@ -1,0 +1,1 @@
+../../plugins/ai-node-factory/.claude/rules/git.md
