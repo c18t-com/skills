@@ -152,8 +152,8 @@ else
   git archive "$BASE" | tar -x -C "$OUT_DIR/new"
   while IFS= read -r CHANGED; do
     if [ -e "$CHANGED" ]; then
-      mkdir -p "$OUT_DIR/new/$(dirname "$CHANGED")"
-      cp -R "$CHANGED" "$OUT_DIR/new/$CHANGED"
+      mkdir -p "$OUT_DIR/new/$(dirname -- "$CHANGED")"
+      cp -R -- "$CHANGED" "$OUT_DIR/new/$CHANGED"
     else
       rm -rf "$OUT_DIR/new/$CHANGED"
     fi
@@ -185,7 +185,7 @@ RULES_ROOT="$REPO_DIR"; [ -n "$NEW_REF" ] && RULES_ROOT="$OUT_DIR/new"
     done
   done | sort -u | while IFS= read -r DIR_PATH; do
     [ -d "$DIR_PATH" ] || continue
-    find "$DIR_PATH" -maxdepth 1 -type f \( \
+    find "./$DIR_PATH" -maxdepth 1 -type f \( \
       -iname 'CLAUDE*.md' -o -iname 'AGENTS*.md' -o -iname 'GEMINI.md' -o -iname 'CONTRIBUTING*' \
       -o -iname 'CONVENTIONS*' -o -iname 'STYLE*.md' -o -iname 'CODING*.md' -o -iname 'ARCHITECTURE*.md' \
       -o -name '.cursorrules' -o -name '.windsurfrules' -o -name '.clinerules' \
@@ -199,7 +199,7 @@ RULES_ROOT="$REPO_DIR"; [ -n "$NEW_REF" ] && RULES_ROOT="$OUT_DIR/new"
   done
   [ -f .github/copilot-instructions.md ] && echo .github/copilot-instructions.md
   true
-) | sed 's|^\./||' | sort -u | while IFS= read -r RULE_FILE; do
+) | sed 's|^\(\./\)*||' | sort -u | while IFS= read -r RULE_FILE; do
   if grep -qxF "$RULE_FILE" "$OUT_DIR/files.txt"; then
     echo "$RULE_FILE (changed by this change: it cannot excuse itself, the previous version is in old/)"
   else
@@ -216,11 +216,11 @@ done
 # --- Checks: guessed from the changed files, run once ------------------------
 nearest_dir_with() {  # nearest_dir_with <marker file> <changed path>
   local DIR_PATH
-  DIR_PATH=$(dirname "$2")
+  DIR_PATH=$(dirname -- "$2")
   while :; do
     if [ -f "$WORK_DIR/$DIR_PATH/$1" ]; then echo "$DIR_PATH"; return; fi
     [ "$DIR_PATH" = "." ] && return
-    DIR_PATH=$(dirname "$DIR_PATH")
+    DIR_PATH=$(dirname -- "$DIR_PATH")
   done
 }
 : > "$OUT_DIR/check-cmds.txt"
