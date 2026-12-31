@@ -108,7 +108,7 @@ check "an untracked accented file is reviewed" test -e "$(dirname "$BRIEF")/new/
 
 echo "# A directory named like an option of find or cp"
 new_repo; mkdir ./-delete; echo '- rule' > ./-delete/CLAUDE.md; echo '1;' > ./-delete/one.js; run_prepare --no-checks
-check "its rules are found" has "$BRIEF" "-delete/CLAUDE.md"
+check "its rules are found, and marked as changed" has "$BRIEF" "-delete/CLAUDE.md (changed by this change"
 check "its files are reviewed" test -e "$(dirname "$BRIEF")/new/-delete/one.js"
 git add . && git commit -q -m dash; rm ./-delete/one.js; run_prepare --no-checks
 check "the files of the repository are still there" test -e add.js -a -e package.json

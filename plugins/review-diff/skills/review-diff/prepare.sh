@@ -146,7 +146,7 @@ else
   skip_generated
   git diff "$BASE" -- ":(top)" ${EXCLUDES[@]+"${EXCLUDES[@]}"} > "$OUT_DIR/diff.patch"
   while IFS= read -r NEW_FILE; do
-    grep -qxF "$NEW_FILE" "$OUT_DIR/generated.txt" && continue
+    grep -qxF -- "$NEW_FILE" "$OUT_DIR/generated.txt" && continue
     git diff --no-index -- /dev/null "$NEW_FILE" >> "$OUT_DIR/diff.patch" || true
   done < "$OUT_DIR/untracked.txt"
   git archive "$BASE" | tar -x -C "$OUT_DIR/new"
@@ -200,7 +200,7 @@ RULES_ROOT="$REPO_DIR"; [ -n "$NEW_REF" ] && RULES_ROOT="$OUT_DIR/new"
   [ -f .github/copilot-instructions.md ] && echo .github/copilot-instructions.md
   true
 ) | sed 's|^\(\./\)*||' | sort -u | while IFS= read -r RULE_FILE; do
-  if grep -qxF "$RULE_FILE" "$OUT_DIR/files.txt"; then
+  if grep -qxF -- "$RULE_FILE" "$OUT_DIR/files.txt"; then
     echo "$RULE_FILE (changed by this change: it cannot excuse itself, the previous version is in old/)"
   else
     echo "$RULE_FILE"
