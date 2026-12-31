@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/c18t-com/skills/compare/v0.9.0...v0.10.0) (2026-12-31)
+
+
+### Features
+
+* add the split-feature plugin ([#10](https://github.com/c18t-com/skills/issues/10)) ([76761bb](https://github.com/c18t-com/skills/commit/76761bb967de86f2450e0ab3547aaba19f25542a))
+
 ## [0.9.0](https://github.com/c18t-com/skills/compare/v0.8.0...v0.9.0) (2026-12-31)
 
 
