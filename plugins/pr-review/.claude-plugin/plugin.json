@@ -1,0 +1,9 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "pr-review",
+  "version": "0.8.0",
+  "description": "Interactive review of a GitHub PR, a branch or uncommitted changes, in a local page.",
+  "author": {
+    "name": "c18t-com"
+  }
+}

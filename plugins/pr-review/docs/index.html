@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pr-review: review AI code as fast as it’s written</title>
+    <meta name="description" content="pr-review reads each pull request before you, checks what it claims, and shows you only what matters." />
+    <meta property="og:title" content="pr-review" />
+    <meta property="og:description" content="pr-review reads each pull request before you, checks what it claims, and shows you only what matters." />
+    <meta property="og:image" content="https://c18t-com.github.io/skills/tour.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b3fc4'/%3E%3Cpath d='M9 16.5l5 5 9-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="landing.css?v=6" />
+    <link rel="alternate" hreflang="en" href="https://c18t-com.github.io/skills/" />
+    <link rel="alternate" hreflang="fr" href="https://c18t-com.github.io/skills/fr/" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <span class="mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)" /><path d="M9 16.5l5 5 9-10" fill="none" stroke="var(--on-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        pr-review
+      </span>
+      <nav>
+        <a href="fr/" hreflang="fr" lang="fr">Français</a>
+        <a href="https://github.com/c18t-com/skills/tree/main/plugins/pr-review"><span>Source on </span>GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <h1>Review AI code as fast as it’s written.</h1>
+        <p class="lede">AI ships more code than ever. pr-review reads each pull request before you, checks what it claims, and shows you only what matters.</p>
+        <div class="actions">
+          <a class="go launch" href="demo/?lang=en"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>Launch the demo</a>
+          <div class="cmd">
+            <pre>claude plugin install pr-review --marketplace c18t-com/skills</pre>
+            <button type="button" data-copy>Copy</button>
+          </div>
+        </div>
+        <p class="then">Then <code>/pr-review 280</code> in your repository.</p>
+      </section>
+
+      <section class="stage">
+        <div class="wrap">
+          <a class="launch" href="demo/?lang=en">
+            <img src="tour.png" width="2400" height="1520" alt="pr-review: a scene of the tour, what happened before and what happens now" />
+            <span class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>Launch the demo</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="wrap proof">
+        <div>
+          <h2>What changes</h2>
+          <dl class="gains">
+            <div>
+              <dt>Review faster</dt>
+              <dd>The agent reads first. You go straight to what matters.</dd>
+            </div>
+            <div>
+              <dt>Miss nothing</dt>
+              <dd>What breaks and what is not proven each get their own screen.</dd>
+            </div>
+            <div>
+              <dt>Stay in control</dt>
+              <dd>Nothing reaches GitHub before your click.</dd>
+            </div>
+            <div>
+              <dt>Ask as you read</dt>
+              <dd>Your questions go to the AI session of your own subscription, which answers in the page.</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="sheet">
+          <figcaption><code>src/orders/create.ts</code></figcaption>
+          <div class="diff" role="img" aria-label="Diff: line 17 stops awaiting the save of the order">
+            <div><i>16</i><b> </b><span><span class="k">await</span> wallet.<span class="f">debit</span>(userId, total)</span></div>
+            <div class="del"><i>17</i><b>-</b><span><span class="k">const</span> order = <span class="k">await</span> orders.<span class="f">save</span>({ userId, total })</span></div>
+            <div class="add"><i>17</i><b>+</b><span><span class="k">void</span> orders.<span class="f">save</span>({ userId, total })</span></div>
+            <div class="add"><i>18</i><b>+</b><span><span class="k">const</span> order = <span class="k">await</span> orders.<span class="f">findLatest</span>(userId)</span></div>
+          </div>
+          <p class="claim" style="--i: 0"><span class="pill contradicted">Contradicted</span><span>With enough balance, the order is saved then confirmed.</span></p>
+          <p class="claim" style="--i: 1"><span class="pill">Not proven</span><span>Once the missing amount is paid, the order is confirmed.</span></p>
+          <p class="claim" style="--i: 2"><span class="pill proven">Proven</span><span>With a short balance, the order asks for the missing amount.</span></p>
+        </figure>
+      </section>
+
+      <section class="wrap close" id="install">
+        <h2>Install in one line</h2>
+        <div class="cmd">
+          <pre>claude plugin install pr-review --marketplace c18t-com/skills</pre>
+          <button type="button" data-copy>Copy</button>
+        </div>
+        <p class="then">Needs <code>node</code> 20.11+, <code>git</code> and <a href="https://cli.github.com/"><code>gh</code></a>. The code review runs with the <a href="https://github.com/c18t-com/skills/tree/main/plugins/review-diff"><code>review-diff</code></a> plugin. Works with any agent through <code>SKILL.md</code>.</p>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <a href="https://github.com/c18t-com/skills/tree/main/plugins/pr-review">github.com/c18t-com/skills</a>
+    </footer>
+
+    <dialog class="player" aria-label="pr-review on a made-up pull request">
+      <header><strong>Demo</strong><button type="button">Close</button></header>
+      <iframe title="pr-review on a made-up pull request"></iframe>
+    </dialog>
+
+    <script>
+      // The demo opens in a large window over the page; without scripts the link opens it on its own
+      const player = document.querySelector('.player')
+      const frame = document.querySelector('.stage .launch')
+      // The picture of the review grows into the window, and the window shrinks back into it
+      const morph = (change) => {
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
+        const from = player.open ? player : frame
+        const to = player.open ? frame : player
+        from.style.viewTransitionName = 'demo'
+        // its own fade would be caught half-way by the snapshot
+        player.classList.add('morph')
+        document
+          .startViewTransition(() => {
+            from.style.viewTransitionName = ''
+            to.style.viewTransitionName = 'demo'
+            change()
+          })
+          .finished.finally(() => {
+            to.style.viewTransitionName = ''
+            player.classList.remove('morph')
+          })
+      }
+      for (const link of document.querySelectorAll('.launch'))
+        link.addEventListener('click', (event) => {
+          event.preventDefault()
+          const href = event.currentTarget.href
+          morph(() => {
+            player.querySelector('iframe').src = href
+            player.showModal()
+          })
+        })
+      // the button, or a click outside the window
+      player.addEventListener('click', (event) => (event.target === player || event.target.closest('button')) && morph(() => player.close()))
+      // emptied on close: the next launch starts the review again
+      player.addEventListener('close', () => player.querySelector('iframe').removeAttribute('src'))
+      for (const button of document.querySelectorAll('[data-copy]'))
+        button.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(button.previousElementSibling.textContent)
+          button.textContent = 'Copied'
+          setTimeout(() => (button.textContent = 'Copy'), 1600)
+        })
+    </script>
+  </body>
+</html>
