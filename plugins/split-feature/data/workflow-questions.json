@@ -1,0 +1,76 @@
+[
+  {
+    "id": "tool",
+    "type": "text",
+    "en": "Where do your tickets live today (Jira, GitHub, a Markdown file, nothing yet...)?",
+    "fr": "Où vivent tes tickets aujourd'hui (Jira, GitHub, un fichier Markdown, rien encore...) ?"
+  },
+  {
+    "id": "steps",
+    "type": "list",
+    "en": "Which steps does a ticket go through from idea to done, and who acts at each one?",
+    "fr": "Par quelles étapes passe un ticket, de l'idée à terminé, et qui agit à chacune ?"
+  },
+  {
+    "id": "done",
+    "type": "list",
+    "en": "What must be attached or true for a ticket to be done?",
+    "fr": "Que faut-il joindre ou vérifier pour qu'un ticket soit terminé ?"
+  },
+  {
+    "id": "ticket_days",
+    "type": "positive",
+    "en": "How many days does a good ticket last, everything included?",
+    "fr": "Combien de jours dure un bon ticket, tout compris ?"
+  },
+  {
+    "id": "overhead_days",
+    "type": "zero-or-more",
+    "en": "Of these days, how many go to what every ticket costs whatever its size (manual tests, evidence, reviews, approvals, release)?",
+    "fr": "Sur ces jours, combien partent dans ce que chaque ticket coûte quelle que soit sa taille (tests manuels, preuves, revues, validations, mise en production) ?"
+  },
+  {
+    "id": "manual_tests",
+    "type": "yes-no",
+    "en": "Are the tickets tested by hand?",
+    "fr": "Les tickets sont-ils testés à la main ?"
+  },
+  {
+    "id": "shared_tests",
+    "type": "yes-no",
+    "en": "Can one test session prove several rules at once?",
+    "fr": "Une même session de test peut-elle prouver plusieurs règles à la fois ?",
+    "only_if": "manual_tests"
+  },
+  {
+    "id": "parallel",
+    "type": "whole",
+    "en": "How many tickets can really move at the same time (people or agents)?",
+    "fr": "Combien de tickets peuvent vraiment avancer en même temps (personnes ou agents) ?"
+  },
+  {
+    "id": "regulated",
+    "type": "yes-no",
+    "en": "Is the work subject to a regulation, an audit or mandatory approvals?",
+    "fr": "Le travail est-il soumis à une réglementation, un audit ou des validations obligatoires ?"
+  },
+  {
+    "id": "extra_questions",
+    "type": "list",
+    "en": "Which questions must every specification answer because of it? (ask whoever is responsible for it)",
+    "fr": "À quelles questions chaque spec doit-elle répondre à cause de cela ? (à demander à la personne qui en est responsable)",
+    "only_if": "regulated"
+  },
+  {
+    "id": "fields",
+    "type": "fields",
+    "en": "Which fields must each ticket have? Give the fixed value, or \"ask\" when it changes from one ticket to another.",
+    "fr": "Quels champs chaque ticket doit-il avoir ? Donne la valeur fixe, ou \"ask\" si elle change d'un ticket à l'autre."
+  },
+  {
+    "id": "language",
+    "type": "text",
+    "en": "In which language are the tickets written (fr, en...)?",
+    "fr": "Dans quelle langue sont écrits les tickets (fr, en...) ?"
+  }
+]

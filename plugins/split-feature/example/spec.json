@@ -1,0 +1,286 @@
+{
+  "feature": "Approve a batch",
+  "answers": {
+    "T1.1": {
+      "status": "ok",
+      "source": "user",
+      "text": "Quality managers approve batches on paper"
+    },
+    "T1.2": {
+      "status": "ok",
+      "source": "user",
+      "text": "Every approval of the month is in the system, none on paper"
+    },
+    "T2.1": {
+      "status": "ok",
+      "source": "user",
+      "text": "Quality managers"
+    },
+    "T2.2": {
+      "status": "ok",
+      "source": "user",
+      "text": "Operators: the button is hidden"
+    },
+    "T3.1": {
+      "status": "ok",
+      "source": "user",
+      "text": "Finished, then Approved or Rejected"
+    },
+    "T3.2": {
+      "status": "ok",
+      "source": "user",
+      "text": "The batch is finished"
+    },
+    "T3.3": {
+      "status": "ok",
+      "source": "user",
+      "text": "No"
+    },
+    "T4.1": {
+      "status": "ok",
+      "source": "assumed",
+      "text": "See data"
+    },
+    "T4.2": {
+      "status": "ok",
+      "source": "user",
+      "text": "Old batches stay as they are"
+    },
+    "T4.3": {
+      "status": "ok",
+      "source": "user",
+      "text": "10 years, export by quality"
+    },
+    "T5.1": {
+      "status": "ok",
+      "source": "user",
+      "text": "A rejection without a reason is refused"
+    },
+    "T5.2": {
+      "status": "ok",
+      "source": "assumed",
+      "text": "Nothing is saved"
+    },
+    "T5.3": {
+      "status": "ok",
+      "source": "user",
+      "text": "The second person gets a message"
+    },
+    "T6.1": {
+      "status": "ok",
+      "source": "user",
+      "text": "Batch screen"
+    },
+    "T6.2": {
+      "status": "ok",
+      "source": "user",
+      "text": "Quality, by e-mail"
+    },
+    "T6.3": {
+      "status": "ok",
+      "source": "user",
+      "text": "None"
+    },
+    "T7.1": {
+      "status": "ok",
+      "source": "user",
+      "text": "Password, never stored"
+    },
+    "T7.2": {
+      "status": "ok",
+      "source": "user",
+      "text": "10 batches a day"
+    },
+    "T7.3": {
+      "status": "ok",
+      "source": "user",
+      "text": "Company procedure, to be cited by quality"
+    },
+    "T8.1": {
+      "status": "ok",
+      "source": "user",
+      "text": "All sites, on the next release"
+    },
+    "T8.2": {
+      "status": "ok",
+      "source": "assumed",
+      "text": "Hide the button"
+    },
+    "T8.3": {
+      "status": "ok",
+      "source": "user",
+      "text": "Quality managers, one page"
+    },
+    "T9.1": {
+      "status": "ok",
+      "source": "user",
+      "text": "Partial approval"
+    },
+    "W1": {
+      "status": "ok",
+      "source": "user",
+      "text": "Quality"
+    }
+  },
+  "more_questions": [],
+  "actors": [
+    "quality manager",
+    "quality"
+  ],
+  "data": [
+    {
+      "name": "right",
+      "new": true
+    },
+    {
+      "name": "user",
+      "new": false
+    },
+    {
+      "name": "selection",
+      "new": false
+    },
+    {
+      "name": "batch",
+      "new": false
+    },
+    {
+      "name": "test result",
+      "new": false
+    },
+    {
+      "name": "credentials",
+      "new": false
+    },
+    {
+      "name": "meaning",
+      "new": false
+    },
+    {
+      "name": "signature",
+      "new": true
+    },
+    {
+      "name": "decision",
+      "new": false
+    },
+    {
+      "name": "audit entry",
+      "new": true
+    },
+    {
+      "name": "notification",
+      "new": false
+    },
+    {
+      "name": "batch record",
+      "new": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "title": "Right to approve",
+      "text": "Only a person who received the right may approve.",
+      "criteria": [
+        {
+          "id": "AC1.1",
+          "given": "an administrator",
+          "when": "they give the right to a manager",
+          "then": "the manager sees the Approve button"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "Batch screen",
+      "text": "The screen shows the batch and its test results.",
+      "criteria": [
+        {
+          "id": "AC2.1",
+          "given": "a finished batch with 3 results",
+          "when": "the manager opens it",
+          "then": "the 3 results are shown"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "Signature",
+      "text": "A decision is signed with the password and a meaning.",
+      "criteria": [
+        {
+          "id": "AC3.1",
+          "given": "a manager on the signature window",
+          "when": "they type a wrong password",
+          "then": "the decision is refused with a message"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "title": "Approve",
+      "text": "A finished batch can be approved.",
+      "criteria": [
+        {
+          "id": "AC4.1",
+          "given": "a finished batch",
+          "when": "the manager signs the approval",
+          "then": "its status is Approved"
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "title": "Audit trail",
+      "text": "Each decision leaves a trace.",
+      "criteria": [
+        {
+          "id": "AC5.1",
+          "given": "an approved batch",
+          "when": "the manager opens its history",
+          "then": "the name, date and decision are shown"
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "title": "Reject",
+      "text": "A rejection needs a reason.",
+      "criteria": [
+        {
+          "id": "AC6.1",
+          "given": "a finished batch",
+          "when": "the manager rejects it without a reason",
+          "then": "the rejection is refused with a message"
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "title": "Notify",
+      "text": "Quality is told of each decision.",
+      "criteria": [
+        {
+          "id": "AC7.1",
+          "given": "an approved batch",
+          "when": "the approval is saved",
+          "then": "quality receives an e-mail with the batch number"
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "title": "Batch record",
+      "text": "The record can be exported.",
+      "criteria": [
+        {
+          "id": "AC8.1",
+          "given": "an approved batch",
+          "when": "quality exports it",
+          "then": "the PDF holds the signature and the audit trail"
+        }
+      ]
+    }
+  ]
+}

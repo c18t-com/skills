@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "tool": "Jira",
+    "steps": [
+      "ready",
+      "in progress (developer)",
+      "manual test (tester)",
+      "done (quality)"
+    ],
+    "done": [
+      "test evidence attached",
+      "review done"
+    ],
+    "ticket_days": 7,
+    "overhead_days": 2,
+    "manual_tests": true,
+    "shared_tests": true,
+    "parallel": 2,
+    "regulated": true,
+    "extra_questions": [
+      "Who assesses the impact on the validated state?"
+    ],
+    "fields": {
+      "Component": "Batches"
+    },
+    "language": "en"
+  },
+  "history": [],
+  "override": {},
+  "effort": {}
+}

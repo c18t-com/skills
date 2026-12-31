@@ -1,0 +1,328 @@
+{
+  "pieces": [
+    {
+      "id": "A",
+      "title": "Right to approve",
+      "covers": [
+        "AC1.1"
+      ],
+      "moves": [
+        {
+          "move": "E",
+          "data": "right"
+        },
+        {
+          "move": "R",
+          "data": "user"
+        },
+        {
+          "move": "W",
+          "data": "right"
+        },
+        {
+          "move": "X",
+          "data": "message"
+        }
+      ],
+      "effort": [],
+      "creates": [
+        "approval right"
+      ],
+      "uses": [],
+      "files": [],
+      "test": {
+        "actor": "quality manager",
+        "place": "batch screen"
+      }
+    },
+    {
+      "id": "B",
+      "title": "Batch screen",
+      "covers": [
+        "AC2.1"
+      ],
+      "moves": [
+        {
+          "move": "E",
+          "data": "selection"
+        },
+        {
+          "move": "R",
+          "data": "batch"
+        },
+        {
+          "move": "X",
+          "data": "batch"
+        },
+        {
+          "move": "R",
+          "data": "test result"
+        },
+        {
+          "move": "X",
+          "data": "test result"
+        }
+      ],
+      "effort": [],
+      "creates": [
+        "batch screen"
+      ],
+      "uses": [],
+      "files": [
+        "new:ui/batch"
+      ],
+      "test": {
+        "actor": "quality manager",
+        "place": "batch screen"
+      }
+    },
+    {
+      "id": "C",
+      "title": "Sign a decision",
+      "covers": [
+        "AC3.1"
+      ],
+      "moves": [
+        {
+          "move": "E",
+          "data": "credentials"
+        },
+        {
+          "move": "R",
+          "data": "user"
+        },
+        {
+          "move": "R",
+          "data": "meaning"
+        },
+        {
+          "move": "X",
+          "data": "meaning"
+        },
+        {
+          "move": "W",
+          "data": "signature"
+        },
+        {
+          "move": "X",
+          "data": "message"
+        }
+      ],
+      "effort": [],
+      "creates": [
+        "signature window"
+      ],
+      "uses": [],
+      "files": [
+        "new:ui/batch"
+      ],
+      "test": {
+        "actor": "quality manager",
+        "place": "signature window"
+      }
+    },
+    {
+      "id": "D",
+      "title": "Approve the batch",
+      "covers": [
+        "AC4.1"
+      ],
+      "moves": [
+        {
+          "move": "E",
+          "data": "decision"
+        },
+        {
+          "move": "R",
+          "data": "batch"
+        },
+        {
+          "move": "R",
+          "data": "right"
+        },
+        {
+          "move": "W",
+          "data": "batch"
+        },
+        {
+          "move": "X",
+          "data": "message"
+        }
+      ],
+      "effort": [],
+      "creates": [
+        "decision service"
+      ],
+      "uses": [
+        "approval right",
+        "batch screen",
+        "signature window"
+      ],
+      "files": [],
+      "test": {
+        "actor": "quality manager",
+        "place": "decision"
+      },
+      "keeps": {
+        "what": "A finished batch that nobody decided on still shows as Finished",
+        "where": "src/batch.py:2"
+      }
+    },
+    {
+      "id": "E",
+      "title": "Audit trail",
+      "covers": [
+        "AC5.1"
+      ],
+      "moves": [
+        {
+          "move": "W",
+          "data": "audit entry"
+        },
+        {
+          "move": "E",
+          "data": "selection"
+        },
+        {
+          "move": "R",
+          "data": "audit entry"
+        },
+        {
+          "move": "X",
+          "data": "audit entry"
+        }
+      ],
+      "effort": [],
+      "creates": [
+        "audit trail"
+      ],
+      "uses": [
+        "decision service"
+      ],
+      "files": [],
+      "test": {
+        "actor": "quality manager",
+        "place": "decision"
+      }
+    },
+    {
+      "id": "F",
+      "title": "Reject with a reason",
+      "covers": [
+        "AC6.1"
+      ],
+      "moves": [
+        {
+          "move": "E",
+          "data": "decision"
+        },
+        {
+          "move": "R",
+          "data": "batch"
+        },
+        {
+          "move": "W",
+          "data": "batch"
+        },
+        {
+          "move": "W",
+          "data": "audit entry"
+        },
+        {
+          "move": "X",
+          "data": "message"
+        }
+      ],
+      "effort": [],
+      "creates": [],
+      "uses": [
+        "decision service"
+      ],
+      "files": [],
+      "test": {
+        "actor": "quality manager",
+        "place": "decision"
+      },
+      "keeps": {
+        "what": "An approved batch stays Approved",
+        "where": "src/batch.py:2"
+      }
+    },
+    {
+      "id": "G",
+      "title": "Notify quality",
+      "covers": [
+        "AC7.1"
+      ],
+      "moves": [
+        {
+          "move": "E",
+          "data": "decision"
+        },
+        {
+          "move": "R",
+          "data": "user"
+        },
+        {
+          "move": "X",
+          "data": "notification"
+        }
+      ],
+      "effort": [],
+      "creates": [],
+      "uses": [
+        "decision service"
+      ],
+      "files": [],
+      "test": {
+        "actor": "quality",
+        "place": "after the decision"
+      }
+    },
+    {
+      "id": "H",
+      "title": "Batch record as PDF",
+      "covers": [
+        "AC8.1"
+      ],
+      "moves": [
+        {
+          "move": "E",
+          "data": "selection"
+        },
+        {
+          "move": "R",
+          "data": "batch"
+        },
+        {
+          "move": "R",
+          "data": "signature"
+        },
+        {
+          "move": "R",
+          "data": "audit entry"
+        },
+        {
+          "move": "X",
+          "data": "batch record"
+        }
+      ],
+      "effort": [],
+      "creates": [],
+      "uses": [
+        "audit trail"
+      ],
+      "files": [],
+      "test": {
+        "actor": "quality",
+        "place": "after the decision"
+      }
+    }
+  ],
+  "contracts": {},
+  "existing": {},
+  "titles": {
+    "D+E+F": "Approve or reject a batch, with its audit trail"
+  },
+  "fields": {}
+}

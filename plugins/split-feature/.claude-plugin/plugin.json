@@ -1,0 +1,9 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "split-feature",
+  "version": "0.9.0",
+  "description": "Turn a feature idea into tickets of the right size, showing what can be done in parallel.",
+  "author": {
+    "name": "c18t-com"
+  }
+}

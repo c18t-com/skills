@@ -1,0 +1,34 @@
+{
+  "technical_small": {
+    "points": 3,
+    "when": "technical work with no data movement, known and short"
+  },
+  "technical_large": {
+    "points": 8,
+    "when": "technical work with no data movement, long or in several places"
+  },
+  "data_migration": {
+    "points": 5,
+    "when": "existing data is transformed or moved"
+  },
+  "heavy_calculation": {
+    "points": 5,
+    "when": "a calculation with its own cases to prove"
+  },
+  "unknown_technology": {
+    "points": 5,
+    "when": "a library or tool never used in this project"
+  },
+  "external_system": {
+    "points": 3,
+    "when": "depends on a system the team does not control"
+  },
+  "concurrency": {
+    "points": 3,
+    "when": "must stay right when several people or processes act at once"
+  },
+  "test_environment": {
+    "points": 3,
+    "when": "an environment or a data set must be set up to test"
+  }
+}
