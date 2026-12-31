@@ -106,6 +106,13 @@ new_repo; echo '1;' > été.js; git add . && git commit -q -m accent; echo '2;' 
 check "a changed accented file is up to date" grep -q '2;' "$(dirname "$BRIEF")/new/été.js"
 check "an untracked accented file is reviewed" test -e "$(dirname "$BRIEF")/new/nouvé.js"
 
+echo "# A directory named like an option of find or cp"
+new_repo; mkdir ./-delete; echo '- rule' > ./-delete/CLAUDE.md; echo '1;' > ./-delete/one.js; run_prepare --no-checks
+check "its rules are found" has "$BRIEF" "-delete/CLAUDE.md"
+check "its files are reviewed" test -e "$(dirname "$BRIEF")/new/-delete/one.js"
+git add . && git commit -q -m dash; rm ./-delete/one.js; run_prepare --no-checks
+check "the files of the repository are still there" test -e add.js -a -e package.json
+
 echo "# Scope and rules"
 new_repo; git checkout -q -b feat; echo '// one' >> add.js; git commit -q -am one; echo '// two' >> add.js; run_prepare --no-checks
 check "the commits not reviewed are announced" has "$BRIEF" "1 commit(s) of branch"
