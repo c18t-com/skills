@@ -22,6 +22,7 @@ jobs:
     outputs:
       review-diff: ${{ steps.changes.outputs.review-diff }}
       pr-review: ${{ steps.changes.outputs.pr-review }}
+      split-feature: ${{ steps.changes.outputs.split-feature }}
       factory: ${{ steps.changes.outputs.factory }}
       factory-app: ${{ steps.changes.outputs.factory-app }}
       factory-program: ${{ steps.changes.outputs.factory-program }}
@@ -46,6 +47,7 @@ jobs:
           else
             echo "review-diff=$(changed plugins/review-diff)"
             echo "pr-review=$(changed plugins/pr-review docs/palette.css)"
+            echo "split-feature=$(changed plugins/split-feature)"
             # Its lint also reads the git hooks and the workflows.
             echo "factory=$(changed $factory .githooks .github/workflows docs/palette.css)"
             echo "factory-app=$(changed $factory docs/palette.css "${docs[@]}")"
@@ -81,6 +83,17 @@ jobs:
         with:
           working_directory: plugins/pr-review
       - run: mise exec -- node --test test.mjs
+
+  split-feature:
+    needs: changes
+    if: needs.changes.outputs.split-feature == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/split-feature
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest discover -s tests
 
   code:
     needs: changes
@@ -237,7 +250,7 @@ jobs:
   # The ruleset on main requires this job by name: renaming it blocks every PR.
   # It always runs: a job that is skipped would count as passed.
   ci:
-    needs: [changes, review-diff, pr-review, code, build, windows, e2e, scenarios, title, dependencies]
+    needs: [changes, review-diff, pr-review, split-feature, code, build, windows, e2e, scenarios, title, dependencies]
     if: always()
     runs-on: ubuntu-latest
     steps:

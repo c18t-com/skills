@@ -1,0 +1,140 @@
+[
+  {
+    "id": "T1.1",
+    "kind": "business",
+    "en": "Which problem does it solve, and for whom?",
+    "fr": "Quel problème cela résout-il, et pour qui ?"
+  },
+  {
+    "id": "T1.2",
+    "kind": "business",
+    "en": "What will we observe or measure to know it worked?",
+    "fr": "Que va-t-on observer ou mesurer pour savoir que c'est réussi ?"
+  },
+  {
+    "id": "T2.1",
+    "kind": "business",
+    "en": "Who may do it?",
+    "fr": "Qui peut le faire ?"
+  },
+  {
+    "id": "T2.2",
+    "kind": "business",
+    "en": "Who must not, and what do they see instead?",
+    "fr": "Qui ne doit pas pouvoir, et que voit cette personne à la place ?"
+  },
+  {
+    "id": "T3.1",
+    "kind": "business",
+    "en": "Which statuses exist, and which moves between them are allowed?",
+    "fr": "Quels statuts existent, et quels passages de l'un à l'autre sont permis ?"
+  },
+  {
+    "id": "T3.2",
+    "kind": "business",
+    "en": "Which conditions or calculations apply?",
+    "fr": "Quelles conditions ou quels calculs s'appliquent ?"
+  },
+  {
+    "id": "T3.3",
+    "kind": "business",
+    "en": "Can it be undone? By whom, until when?",
+    "fr": "Peut-on revenir en arrière ? Qui, jusqu'à quand ?"
+  },
+  {
+    "id": "T4.1",
+    "kind": "technical",
+    "en": "Which data is created, read, changed or deleted?",
+    "fr": "Quelles données sont créées, lues, modifiées ou supprimées ?"
+  },
+  {
+    "id": "T4.2",
+    "kind": "business",
+    "en": "What happens to the data that already exists?",
+    "fr": "Que deviennent les données qui existent déjà ?"
+  },
+  {
+    "id": "T4.3",
+    "kind": "business",
+    "en": "How long is the data kept, and who may export it?",
+    "fr": "Combien de temps les données sont-elles conservées, et qui peut les exporter ?"
+  },
+  {
+    "id": "T5.1",
+    "kind": "business",
+    "en": "What happens with an empty, wrong or absurd input?",
+    "fr": "Que se passe-t-il avec une saisie vide, fausse ou absurde ?"
+  },
+  {
+    "id": "T5.2",
+    "kind": "technical",
+    "en": "What is left if it stops halfway?",
+    "fr": "Que reste-t-il si cela s'arrête au milieu ?"
+  },
+  {
+    "id": "T5.3",
+    "kind": "business",
+    "en": "What happens when two people do it at the same time?",
+    "fr": "Que se passe-t-il quand deux personnes le font en même temps ?"
+  },
+  {
+    "id": "T6.1",
+    "kind": "technical",
+    "en": "Which screens, API routes or commands change?",
+    "fr": "Quels écrans, routes d'API ou commandes changent ?"
+  },
+  {
+    "id": "T6.2",
+    "kind": "business",
+    "en": "Who or which system must be told, and how?",
+    "fr": "Qui, ou quel système, doit être prévenu, et comment ?"
+  },
+  {
+    "id": "T6.3",
+    "kind": "code",
+    "en": "Which similar feature already exists in the code, and what does it do?",
+    "fr": "Quelle fonctionnalité semblable existe déjà dans le code, et que fait-elle ?"
+  },
+  {
+    "id": "T7.1",
+    "kind": "business",
+    "en": "Which data is sensitive, and who must never see it?",
+    "fr": "Quelles données sont sensibles, et qui ne doit jamais les voir ?"
+  },
+  {
+    "id": "T7.2",
+    "kind": "business",
+    "en": "How many users or items, and how long may it take? In numbers.",
+    "fr": "Combien d'utilisateurs ou d'éléments, et en combien de temps ? En chiffres."
+  },
+  {
+    "id": "T7.3",
+    "kind": "business",
+    "en": "Which rule from outside applies (law, contract, company procedure)?",
+    "fr": "Quelle règle extérieure s'applique (loi, contrat, procédure interne) ?"
+  },
+  {
+    "id": "T8.1",
+    "kind": "business",
+    "en": "When and for whom is it switched on?",
+    "fr": "Quand et pour qui est-ce activé ?"
+  },
+  {
+    "id": "T8.2",
+    "kind": "technical",
+    "en": "How do we go back to the previous version?",
+    "fr": "Comment revient-on à la version précédente ?"
+  },
+  {
+    "id": "T8.3",
+    "kind": "business",
+    "en": "Who must be trained or informed, and which document changes?",
+    "fr": "Qui faut-il former ou informer, et quel document change ?"
+  },
+  {
+    "id": "T9.1",
+    "kind": "business",
+    "en": "What do we deliberately not do?",
+    "fr": "Que décide-t-on de ne pas faire ?"
+  }
+]

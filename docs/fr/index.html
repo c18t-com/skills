@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Les plugins C18T pour Claude Code</title>
-    <meta name="description" content="Trois plugins Claude Code : dessinez le chemin que Claude suit, faites relire et prouver son travail, et comprenez vos pull requests." />
+    <meta name="description" content="Quatre plugins Claude Code : découpez une feature en tickets, dessinez le chemin que Claude suit, faites relire et prouver son travail, et comprenez vos pull requests." />
     <meta property="og:title" content="Les plugins C18T pour Claude Code" />
-    <meta property="og:description" content="Trois plugins Claude Code : dessinez le chemin que Claude suit, faites relire et prouver son travail, et comprenez vos pull requests." />
+    <meta property="og:description" content="Quatre plugins Claude Code : découpez une feature en tickets, dessinez le chemin que Claude suit, faites relire et prouver son travail, et comprenez vos pull requests." />
     <meta property="og:image" content="https://c18t-com.github.io/skills/tour.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
@@ -28,13 +28,14 @@
 
     <main>
       <h1>Branchez ce qui manque à Claude Code</h1>
-      <p class="lede">Un chemin qu’il doit suivre, une revue qui prouve ce qu’elle dit, et des pull requests que vous comprenez vraiment. Choisissez un plugin.</p>
+      <p class="lede">Des tickets livrables un par un, un chemin qu’il doit suivre, une revue qui prouve ce qu’elle dit, et des pull requests que vous comprenez vraiment. Choisissez un plugin.</p>
 
       <fieldset class="deck">
         <legend>Plugin</legend>
         <input type="radio" name="plugin" id="factory" checked />
         <input type="radio" name="plugin" id="diff" />
         <input type="radio" name="plugin" id="pr" />
+        <input type="radio" name="plugin" id="split" />
 
         <div class="cartridges">
           <label for="factory" class="cartridge factory">
@@ -55,6 +56,13 @@
             <span class="sticker">
               <span class="name">pr-review</span>
               <svg viewBox="0 0 200 70" fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="10" y="8" width="72" height="54" rx="9" /><path d="M94 35H106" /><rect x="118" y="8" width="72" height="54" rx="9" fill="#000" /><path d="M137 35l12 12 22-24" stroke="#fff" /></svg>
+            </span>
+            <span class="grip"></span>
+          </label>
+          <label for="split" class="cartridge split">
+            <span class="sticker">
+              <span class="name">split-feature</span>
+              <svg viewBox="0 0 200 70" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M70 35H96M96 35C118 35 112 12 136 12M96 35H136M96 35C118 35 112 58 136 58" /><rect x="10" y="17" width="60" height="36" rx="8" fill="#000" /><rect x="136" y="3" width="54" height="18" rx="6" /><rect x="136" y="26" width="54" height="18" rx="6" /><rect x="136" y="49" width="54" height="18" rx="6" /></svg>
             </span>
             <span class="grip"></span>
           </label>
@@ -85,6 +93,14 @@
             </div>
             <img src="../tour.png" width="2400" height="1520" alt="Une scène de pr-review : une cliente au solde trop bas était bloquée avant, et paie maintenant le montant manquant" />
           </section>
+          <section class="screen split">
+            <div>
+              <h2>Des tickets livrables un par un</h2>
+              <p>Décrivez une feature. Un programme mène l’entretien, la spec et le découpage, et vérifie qu’aucun ticket livré seul ne casse l’existant.</p>
+              <p class="links"><a href="https://github.com/c18t-com/skills/tree/main/plugins/split-feature">Lire le guide</a></p>
+            </div>
+            <img src="split.png" width="2400" height="1520" alt="Un découpage de split-feature : sept tickets dessinés niveau par niveau avec leurs liens, et le détail de l’un d’eux" />
+          </section>
 
           <div class="command factory">
             <pre>claude plugin install ai-node-factory --marketplace c18t-com/skills</pre>
@@ -96,6 +112,10 @@
           </div>
           <div class="command pr">
             <pre>claude plugin install pr-review --marketplace c18t-com/skills</pre>
+            <button type="button" class="button" data-copied="Copié">Copier</button>
+          </div>
+          <div class="command split">
+            <pre>claude plugin install split-feature --marketplace c18t-com/skills</pre>
             <button type="button" class="button" data-copied="Copié">Copier</button>
           </div>
         </div>
