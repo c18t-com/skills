@@ -1,26 +1,27 @@
+@import url('palette.css');
 :root {
   color-scheme: light dark;
-  --bg: light-dark(oklch(0.985 0.003 285), oklch(0.185 0.012 285));
-  --panel: light-dark(oklch(0.962 0.006 285), oklch(0.155 0.012 285));
-  --raise: light-dark(oklch(1 0 0), oklch(0.225 0.014 285));
-  --line: light-dark(oklch(0.895 0.009 285), oklch(0.31 0.016 285));
-  --text: light-dark(oklch(0.25 0.02 285), oklch(0.93 0.008 285));
-  --muted: light-dark(oklch(0.46 0.02 285), oklch(0.72 0.015 285));
-  --faint: light-dark(oklch(0.52 0.015 285), oklch(0.66 0.015 285));
+  --bg: light-dark(var(--c18t-grey-50), var(--c18t-grey-950));
+  --panel: light-dark(var(--c18t-grey-100), var(--c18t-black));
+  --raise: light-dark(var(--c18t-white), var(--c18t-grey-900));
+  --line: light-dark(var(--c18t-grey-200), var(--c18t-grey-800));
+  --text: light-dark(var(--c18t-black), var(--c18t-grey-50));
+  --muted: light-dark(var(--c18t-grey-600), var(--c18t-grey-300));
+  --faint: light-dark(var(--c18t-grey-500), var(--c18t-grey-400));
   /* Boundary of a field: 3:1 against its background */
-  --edge: light-dark(oklch(0.62 0.012 285), oklch(0.53 0.016 285));
-  --accent: light-dark(oklch(0.48 0.2 285), oklch(0.78 0.12 285));
-  --accent-bg: light-dark(oklch(0.945 0.035 285), oklch(0.29 0.06 285));
-  --on-accent: light-dark(oklch(1 0 0), oklch(0.17 0.03 285));
-  --add: light-dark(oklch(0.955 0.045 150), oklch(0.265 0.045 150));
-  --add-n: light-dark(oklch(0.91 0.07 150), oklch(0.31 0.06 150));
-  --add-ink: light-dark(oklch(0.42 0.12 150), oklch(0.8 0.14 150));
-  --del: light-dark(oklch(0.955 0.03 25), oklch(0.27 0.05 25));
-  --del-n: light-dark(oklch(0.91 0.055 25), oklch(0.32 0.07 25));
-  --del-ink: light-dark(oklch(0.5 0.17 25), oklch(0.78 0.13 25));
+  --edge: light-dark(var(--c18t-grey-400), var(--c18t-grey-500));
+  --accent: light-dark(var(--c18t-blue-600), var(--c18t-blue-400));
+  --accent-bg: light-dark(var(--c18t-blue-50), color-mix(in oklab, var(--c18t-blue-400) 22%, var(--c18t-grey-900)));
+  --on-accent: light-dark(var(--c18t-white), var(--c18t-black));
+  --add: light-dark(color-mix(in oklab, var(--c18t-green-400) 20%, var(--c18t-white)), color-mix(in oklab, var(--c18t-green-400) 14%, var(--c18t-grey-900)));
+  --add-n: light-dark(color-mix(in oklab, var(--c18t-green-400) 36%, var(--c18t-white)), color-mix(in oklab, var(--c18t-green-400) 24%, var(--c18t-grey-900)));
+  --add-ink: light-dark(var(--c18t-green-600), var(--c18t-green-400));
+  --del: light-dark(color-mix(in oklab, var(--c18t-red-400) 18%, var(--c18t-white)), color-mix(in oklab, var(--c18t-red-400) 14%, var(--c18t-grey-900)));
+  --del-n: light-dark(color-mix(in oklab, var(--c18t-red-400) 32%, var(--c18t-white)), color-mix(in oklab, var(--c18t-red-400) 24%, var(--c18t-grey-900)));
+  --del-ink: light-dark(var(--c18t-red-600), var(--c18t-red-400));
   /* The tour: asked first or half proven, and what breaks */
-  --warn: light-dark(oklch(0.94 0.07 88), oklch(0.31 0.055 80));
-  --warn-ink: light-dark(oklch(0.42 0.1 65), oklch(0.86 0.12 88));
+  --warn: light-dark(color-mix(in oklab, var(--c18t-amber-400) 30%, var(--c18t-white)), color-mix(in oklab, var(--c18t-amber-400) 16%, var(--c18t-grey-900)));
+  --warn-ink: light-dark(var(--c18t-amber-600), var(--c18t-amber-400));
   --brk: light-dark(oklch(0.43 0.17 350), oklch(0.76 0.14 350));
   --tk-key: light-dark(oklch(0.45 0.19 330), oklch(0.78 0.13 330));
   --tk-str: light-dark(oklch(0.45 0.1 65), oklch(0.8 0.1 75));
