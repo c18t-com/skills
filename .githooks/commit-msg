@@ -1,0 +1,7 @@
+#!/bin/sh
+# Enabled by `mise run hooks`. See plugins/ai-node-factory/.claude/rules/git.md.
+title=$(head -n 1 "$1")
+case "$title" in
+  "Merge "* | "Revert "* | "fixup! "* | "squash! "*) exit 0 ;;
+esac
+exec "$(git rev-parse --show-toplevel)/plugins/ai-node-factory/scripts/check-title.sh" "$title"

@@ -1,0 +1,20 @@
+#!/bin/sh
+# Enabled by `mise run hooks`. See plugins/ai-node-factory/.claude/rules/git.md.
+code=
+while read -r _ local_sha remote_ref _; do
+  if [ "$remote_ref" = refs/heads/main ]; then
+    echo "No pushes to main: push a branch, then open a PR." >&2
+    exit 1
+  fi
+  # Nothing to check when a branch is deleted or does not touch ai-node-factory.
+  case "$local_sha" in *[!0]*) git diff --quiet "origin/main...$local_sha" -- plugins/ai-node-factory 2>/dev/null || code=yes ;; esac
+done
+[ -n "$code" ] || exit 0
+
+# Only the fast checks: ci runs the slow ones, the tests of the server and in a browser. Git tells its hooks where the repository is, which would mislead the tests.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+echo "Running the fast checks before the push..." >&2
+if ! plugins/ai-node-factory/scripts/failures.sh lint ::: typecheck ::: specs ::: test:web >&2; then
+  echo "Not pushed: fix the cause, never the check." >&2
+  exit 1
+fi

@@ -1,0 +1,33 @@
+name: mutation
+
+# Breaks the logic of the server on purpose, one small change at a time, and lists what its tests do not see.
+# Too slow for ci or for a working session.
+
+on:
+  schedule:
+    - cron: "11 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    if: github.repository == 'c18t-com/skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: plugins/ai-node-factory
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/ai-node-factory
+          install_args: go go:github.com/go-gremlins/gremlins/cmd/gremlins
+      # The list shows on the page of the run.
+      - run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          mise run mutation | grep -v '^schemata: ' | tee -a "$GITHUB_STEP_SUMMARY"
+        # With this shell, the step fails when the command before the pipe does.
+        shell: bash

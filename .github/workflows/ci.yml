@@ -1,0 +1,200 @@
+name: ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push makes the previous one useless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: plugins/ai-node-factory
+
+jobs:
+  # The tests of a plugin only run when it changed, or when the workflows did.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      review-diff: ${{ steps.changes.outputs.review-diff }}
+      pr-review: ${{ steps.changes.outputs.pr-review }}
+      ai-node-factory: ${{ steps.changes.outputs.ai-node-factory }}
+    steps:
+      # The merge of the PR, and main just before it.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - id: changes
+        working-directory: .
+        run: |
+          changed() { git diff --quiet HEAD^1 HEAD -- .github/workflows "$@" && echo false || echo true; }
+          {
+            echo "review-diff=$(changed plugins/review-diff)"
+            echo "pr-review=$(changed plugins/pr-review)"
+            echo "ai-node-factory=$(changed plugins/ai-node-factory .githooks)"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  review-diff:
+    needs: changes
+    if: needs.changes.outputs.review-diff == 'true'
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: plugins/review-diff
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash tests/prepare.test.sh
+
+  pr-review:
+    needs: changes
+    if: needs.changes.outputs.pr-review == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/pr-review
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/pr-review
+      - run: mise exec -- node --test test.mjs
+
+  code:
+    needs: changes
+    if: needs.changes.outputs.ai-node-factory == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/ai-node-factory
+      - run: mise exec -- npm ci
+      - run: mise run gen && git diff --exit-code
+      - run: "mise run lint ::: typecheck ::: test ::: specs"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: code
+          path: |
+            plugins/ai-node-factory/reports/go.jsonl
+            plugins/ai-node-factory/reports/plugin.log
+            plugins/ai-node-factory/reports/vitest.json
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.ai-node-factory == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/ai-node-factory
+      - run: mise exec -- npm ci
+      - run: mise run package
+      - run: mise run package:test
+
+  # The commands of the checks, the files and the locks differ there.
+  windows:
+    needs: changes
+    if: needs.changes.outputs.ai-node-factory == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/ai-node-factory
+          install_args: go node
+      - run: mise exec -- npm ci
+      - run: mise exec -- npm run build
+      - run: mise exec -- go -C server test ./...
+
+  e2e:
+    needs: changes
+    if: needs.changes.outputs.ai-node-factory == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      # The other parts still tell what else is wrong.
+      fail-fast: false
+      matrix:
+        # What measures speed runs alone on its machine.
+        part: [pages 1/4, pages 2/4, pages 3/4, pages 4/4, speed]
+    name: e2e (${{ matrix.part }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/ai-node-factory
+      - run: mise run install
+      - run: mise run build:here
+      - name: Run the tests
+        run: |
+          read -r project shard <<< "${{ matrix.part }}"
+          mise exec -- npx playwright test --no-deps --project "$project" ${shard:+--shard "$shard"}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-${{ strategy.job-index }}
+          path: plugins/ai-node-factory/reports/playwright.json
+
+  # The title becomes the commit on main, from which Release Please works out the version.
+  title:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+      # Read again each time, so that a job run again sees the new title.
+      - run: scripts/check-title.sh "$(gh pr view "$PR" --json title --jq .title)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+
+  # Dependabot only warns once a flaw is in main, and its updates merge by themselves.
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          # What builds the plugin counts as much as what goes in it.
+          fail-on-scopes: runtime, development, unknown
+
+  # Skipped along with the jobs it reads.
+  scenarios:
+    needs: [code, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/ai-node-factory
+          install_args: node
+      - uses: actions/download-artifact@v8
+        with:
+          name: code
+          path: plugins/ai-node-factory/reports
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: e2e-*
+          path: plugins/ai-node-factory/reports
+      - run: npm run scenarios
+
+  # The ruleset on main requires this job by name: renaming it blocks every PR.
+  # It always runs: a job that is skipped would count as passed.
+  ci:
+    needs: [changes, review-diff, pr-review, code, build, windows, e2e, scenarios, title, dependencies]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      # Skipped is fine: the plugin did not change.
+      - name: No job failed
+        working-directory: .
+        run: |
+          [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = false ]

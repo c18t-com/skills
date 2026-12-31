@@ -1,0 +1,35 @@
+name: fuzz
+
+# Random inputs take time and never give the same result twice: apart from ci, which has to be quick and certain.
+
+on:
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    if: github.repository == 'c18t-com/skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: plugins/ai-node-factory
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: plugins/ai-node-factory
+          install_args: go
+      - run: mise run fuzz
+        env:
+          FUZZTIME: 5m
+      # What broke the server, to commit with the fix.
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: found
+          path: plugins/ai-node-factory/server/**/testdata/fuzz

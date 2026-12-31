@@ -1,0 +1,29 @@
+{
+  "name": "c18t-com",
+  "description": "Claude Code plugins from c18t-com",
+  "owner": {
+    "name": "c18t-com",
+    "url": "https://github.com/c18t-com"
+  },
+  "plugins": [
+    {
+      "name": "review-diff",
+      "source": "./plugins/review-diff",
+      "description": "Complete review of a change by groups of topics, each handed to a colored subagent, then proof of the findings by tests."
+    },
+    {
+      "name": "pr-review",
+      "source": "./plugins/pr-review",
+      "description": "Interactive review of a GitHub PR, a branch or uncommitted changes, in a local page.",
+      "dependencies": ["review-diff"]
+    },
+    {
+      "name": "ai-node-factory",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/c18t-com/skills/releases/latest/download/ai-node-factory.zip"
+      },
+      "description": "Draw a workflow and have your Claude session follow it step by step."
+    }
+  ]
+}
