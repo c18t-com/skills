@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/c18t-com/skills/compare/v0.10.0...v0.11.0) (2027-01-01)
+
+
+### Features
+
+* **split-feature:** show the whole ticket in a wide drawer of the tickets page ([#12](https://github.com/c18t-com/skills/issues/12)) ([e3e2537](https://github.com/c18t-com/skills/commit/e3e25378967226d7ba69b97cf0cfd532e7a85a8a))
+
 ## [0.10.0](https://github.com/c18t-com/skills/compare/v0.9.0...v0.10.0) (2026-12-31)
 
 
