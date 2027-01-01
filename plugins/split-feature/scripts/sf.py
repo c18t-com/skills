@@ -553,6 +553,7 @@ def build(spec, plan, flow, still_open):
     pieces, result = calculate(plan, flow)
     source, criteria, answers = {p["id"]: p for p in plan["pieces"]}, criteria_of(spec), flow["answers"]
     guesses, done = assumptions(spec, flow, still_open), []
+    known = len(guesses) - len(still_open)  # the open questions come last
     cap = flow_settings(flow)["cap"]
     result["warnings"] += [lab["warn_cap"] % (
         t["id"], t["weight"], cap, "; ".join(source[p]["cannot_cut"] for p in t["pieces"] if filled(source[p].get("cannot_cut"))) or lab["grouped"])
@@ -580,8 +581,8 @@ def build(spec, plan, flow, still_open):
         hidden = all(p.get("hidden") for p in inside_it)
         if hidden:
             body += ["", "**%s**: %s" % (lab["hidden"], ", ".join(openers[t["id"]]))]
+        rows = []
         if answers["manual_tests"]:
-            rows = []
             for actor, place in sorted({(p["test"]["actor"], p["test"]["place"].strip()) for p in inside_it}):
                 here = sorted({c for p in inside_it if (p["test"]["actor"], p["test"]["place"].strip()) == (actor, place) for c in p.get("covers", [])}, key=rank.get)
                 rows += [(actor, place, c, "%s %s, %s" % (lab["given"], criteria[c][1]["given"], criteria[c][1]["when"]), criteria[c][1]["then"], "") for c in here]
@@ -599,7 +600,9 @@ def build(spec, plan, flow, still_open):
         done.append({"id": t["id"], "key": t["key"], "title": title, "level": t["level"], "points": t["weight"], "blocked_by": t["needs"],
                      "critical": t["critical"], "hidden": hidden, "opened_by": openers[t["id"]] if hidden else [], "rules": rules, "criteria": covers,
                      "pieces": [{"id": p["id"], "title": p["title"], "points": pieces[p["id"]]["weight"]} for p in inside_it],
-                     "keeps": [p["keeps"] for p in kept], "files": files, "fields": fields, "body": "\n".join(body)})
+                     "keeps": [p["keeps"] for p in kept], "files": files, "fields": fields, "done": answers["done"],
+                     "steps": [{"actor": r[0], "place": r[1], "action": r[3], "expected": r[4]} for r in rows],
+                     "assumed": [g[1] for g in guesses[:known]], "open": [g[1] for g in guesses[known:]], "body": "\n".join(body)})
     path = result["critical"]
     out = ["# %s: %s" % (spec["feature"], lab["tickets"].lower()), ""]
     out += table([lab["level"], lab["ticket"], lab["points"], lab["pieces"], lab["needs"], lab["critical"]],
@@ -621,8 +624,7 @@ def build(spec, plan, flow, still_open):
     writer.writerow([plain(v) for v in ["id", "title", "level", "points", "blocked_by"] + list(answers["fields"]) + ["body"]])
     for t in done:
         writer.writerow([plain(v) for v in [t["id"], t["title"], t["level"], "%g" % t["points"], " ".join(t["blocked_by"])] + list(t["fields"].values()) + [t["body"]]])
-    sentences = {c: "%s %s, %s %s, %s %s" % (lab["given"], x["given"], lab["when"], x["when"], lab["then"], x["then"]) for c, (_, x) in criteria.items()}
-    return result, done, "\n".join(out) + "\n", sheet.getvalue(), graph.render(spec["feature"], done, sentences, lab)
+    return result, done, "\n".join(out) + "\n", sheet.getvalue(), graph.render(spec["feature"], done, {c: x for c, (_, x) in criteria.items()}, lab)
 
 
 # ------------------------------------------------------------------- steps
