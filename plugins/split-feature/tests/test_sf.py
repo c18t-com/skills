@@ -100,7 +100,8 @@ class Journey(Base):
             self.assertIn(c, text)
         self.assertEqual((self.dir / "tickets.csv").read_text().splitlines()[0], "id,title,level,points,blocked_by,Component,body")
         page = (self.dir / "tickets.html").read_text(encoding="utf-8")
-        for c in ('id="T4"', "Approve or reject a batch, with its audit trail", 'class="link crit f-T1 t-T3"', "Given a finished batch", "<b>Level 1</b>", "2 in parallel"):
+        for c in ('id="T4"', "Approve or reject a batch, with its audit trail", 'class="link crit f-T1 t-T3"', "<dd>a finished batch", "<b>Level 1</b>", "2 in parallel",
+                  '<ol class="steps">', "test evidence attached", 'for="r-all">Close'):  # the whole ticket is in the page, not only its links
             self.assertIn(c, page)
         self.assertEqual(page.count('<path class="link'), 3)
         self.assertNotIn("http", page)  # nothing is fetched: the file is read offline
@@ -354,7 +355,7 @@ class Checks(Base):
     def test_a_wide_level_goes_on_several_lines(self):
         import graph
         ticket = lambda i, needs: {"id": "T%d" % i, "title": "x", "level": 2 if needs else 1, "points": 9, "blocked_by": needs, "critical": False,  # noqa: E731
-                                   "hidden": False, "rules": [], "criteria": [], "pieces": [], "keeps": [], "files": [], "opened_by": []}
+                                   "hidden": False, "rules": [], "criteria": [], "pieces": [], "keeps": [], "files": [], "opened_by": [], "done": [], "steps": [], "assumed": [], "open": []}
         page = graph.render("F", [ticket(1, [])] + [ticket(i, ["T1"]) for i in range(2, 12)], {}, sf.data("labels.json")["en"])
         tops = {int(s.split("top:")[1].split("px")[0]) for s in page.split('<label class="tk')[1:]}
         self.assertEqual(len(tops), 5)  # one line for level 1, four for the ten tickets of level 2, three to a line
